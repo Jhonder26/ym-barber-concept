@@ -1,0 +1,270 @@
+/* ========================================
+   YM BARBER CONCEPT
+   Página de contato
+======================================== */
+
+.secao-contato {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 80px 6%;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 45px;
+  align-items: start;
+}
+
+/* Informações de contato */
+
+.informacoes-contato {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-contato {
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.2);
+  border-radius: 12px;
+  padding: 25px;
+  transition: all 0.3s ease;
+  overflow-wrap: anywhere;
+}
+
+.card-contato:hover {
+  border-color: var(--cor-dourado);
+}
+
+.card-contato svg {
+  color: var(--cor-dourado);
+  width: 28px;
+  height: 28px;
+  margin-bottom: 15px;
+}
+
+.card-contato h3 {
+  font-size: 18px;
+  color: var(--cor-marfim);
+  margin-bottom: 12px;
+}
+
+.card-contato p,
+.card-contato a {
+  font-size: 14px;
+  color: var(--cor-prata);
+  line-height: 1.9;
+}
+
+.card-contato a:hover {
+  color: var(--cor-dourado);
+}
+
+/* Redes sociais */
+
+.contato-redes {
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.2);
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.contato-redes h3 {
+  color: var(--cor-dourado);
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.contato-redes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  margin: 5px;
+  border: 1px solid var(--cor-dourado);
+  border-radius: 6px;
+  color: var(--cor-dourado);
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.contato-redes a:hover {
+  background: var(--cor-dourado);
+  color: var(--cor-preto);
+}
+
+/* Formulário de contato */
+
+.formulario-contato {
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 14px;
+  padding: 40px;
+}
+
+.formulario-contato h2 {
+  font-size: 28px;
+  color: var(--cor-dourado);
+  margin-bottom: 18px;
+}
+
+.formulario-contato > p {
+  color: var(--cor-prata);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* Campos reutilizáveis */
+
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.campo-formulario label {
+  color: var(--cor-marfim);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.campo-formulario input,
+.campo-formulario select,
+.campo-formulario textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 7px;
+  color: var(--cor-marfim);
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+  outline: none;
+  border-color: var(--cor-dourado);
+  box-shadow: 0 0 0 2px rgba(201, 166, 107, 0.15);
+}
+
+.campo-formulario input::placeholder,
+.campo-formulario textarea::placeholder {
+  color: var(--cor-prata);
+  opacity: 0.7;
+}
+
+.campo-formulario textarea {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.campo-formulario select option {
+  background: var(--cor-preto);
+  color: var(--cor-marfim);
+}
+
+/* Validação dos campos */
+
+.erro-campo {
+  color: #F0A0A0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.campo-formulario input[aria-invalid="true"],
+.campo-formulario select[aria-invalid="true"],
+.campo-formulario textarea[aria-invalid="true"] {
+  border-color: var(--cor-erro);
+}
+
+.contador-caracteres {
+  text-align: right;
+  color: var(--cor-prata);
+  font-size: 12px;
+}
+
+/* Mensagens do sistema */
+
+.mensagem-sucesso,
+.mensagem-erro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.mensagem-sucesso {
+  background: rgba(46, 157, 104, 0.12);
+  border: 1px solid var(--cor-sucesso);
+  color: #8AD5A8;
+}
+
+.mensagem-erro {
+  background: rgba(217, 83, 79, 0.12);
+  border: 1px solid var(--cor-erro);
+  color: #F0A0A0;
+}
+
+.mensagem-sucesso svg,
+.mensagem-erro svg {
+  flex-shrink: 0;
+}
+
+/* Botão de envio */
+
+.formulario-contato .botao-primario {
+  width: 100%;
+  min-height: 48px;
+}
+
+.aviso-formulario {
+  margin-top: 20px;
+  color: var(--cor-prata);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+
+  .secao-contato {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .informacoes-contato {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .secao-contato {
+    padding: 45px 5%;
+  }
+
+  .informacoes-contato {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario-contato {
+    padding: 25px 20px;
+  }
+
+  .formulario-contato h2 {
+    font-size: 23px;
+  }
+
+}

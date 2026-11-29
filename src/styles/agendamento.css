@@ -1,0 +1,793 @@
+/* ========================================
+   YM BARBER CONCEPT
+   Sistema de agendamento inteligente
+======================================== */
+
+.agendamento-container {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 60px 5% 100px;
+}
+
+/* Indicador de progresso */
+
+.etapas-agendamento {
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 14px;
+  padding: 30px;
+  margin-bottom: 40px;
+}
+
+.etapas-informacao {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--cor-dourado);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.barra-progresso-agendamento,
+.barra-pagamento {
+  height: 8px;
+  background: var(--cor-grafite);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.barra-progresso-preenchimento,
+.barra-pagamento-preenchimento {
+  height: 100%;
+  background: var(--cor-dourado);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.lista-etapas-agendamento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 15px;
+  list-style: none;
+  margin-top: 30px;
+}
+
+.etapa-agendamento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.etapa-icone {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--cor-grafite);
+  color: var(--cor-prata);
+  border: 1px solid #444;
+  transition: all 0.3s ease;
+}
+
+.etapa-agendamento.ativa .etapa-icone {
+  background: var(--cor-dourado);
+  color: var(--cor-preto);
+  border-color: var(--cor-dourado);
+  box-shadow: 0 0 20px rgba(201, 166, 107, 0.25);
+}
+
+.etapa-agendamento.concluida .etapa-icone {
+  background: rgba(201, 166, 107, 0.12);
+  color: var(--cor-dourado);
+  border-color: var(--cor-dourado);
+}
+
+.etapa-titulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-prata);
+}
+
+.etapa-status {
+  font-size: 11px;
+  color: var(--cor-prata);
+}
+
+.etapa-agendamento.ativa .etapa-titulo,
+.etapa-agendamento.concluida .etapa-titulo {
+  color: var(--cor-dourado);
+}
+
+/* Estrutura principal */
+
+.agendamento-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.agendamento-conteudo {
+  min-width: 0;
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.2);
+  border-radius: 14px;
+  padding: 35px;
+}
+
+.agendamento-etapa > h2 {
+  font-size: clamp(23px, 3vw, 30px);
+  margin-bottom: 15px;
+}
+
+.agendamento-etapa > p {
+  color: var(--cor-prata);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* Opções de serviços, barbeiros e pagamentos */
+
+.opcoes-servicos,
+.opcoes-barbeiros,
+.opcoes-pagamento {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.opcao-servico,
+.opcao-barbeiro,
+.opcao-pagamento {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.2);
+  border-radius: 10px;
+  color: var(--cor-marfim);
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.opcao-servico:not(:disabled):hover,
+.opcao-barbeiro:not(:disabled):hover,
+.opcao-pagamento:not(:disabled):hover {
+  border-color: var(--cor-dourado);
+  background: rgba(201, 166, 107, 0.05);
+}
+
+.opcao-servico.selecionada,
+.opcao-barbeiro.selecionada,
+.opcao-pagamento.selecionada {
+  border-color: var(--cor-dourado);
+  background: rgba(201, 166, 107, 0.08);
+  box-shadow: 0 0 0 1px var(--cor-dourado);
+}
+
+.opcao-servico > svg,
+.opcao-barbeiro > svg,
+.opcao-pagamento > svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.opcao-informacoes {
+  flex: 1;
+  min-width: 0;
+}
+
+.opcao-informacoes h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.opcao-informacoes p {
+  color: var(--cor-prata);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.opcao-informacoes span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--cor-prata);
+}
+
+.opcao-servico > strong {
+  color: var(--cor-dourado);
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.opcao-barbeiro:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.opcao-informacoes .texto-disponivel {
+  color: #8AD5A8;
+  margin-top: 8px;
+}
+
+.opcao-informacoes .texto-indisponivel {
+  color: #F0A0A0;
+  margin-top: 8px;
+}
+
+/* Seleção de data e horário */
+
+.selecao-horarios {
+  margin: 30px 0;
+}
+
+.selecao-horarios h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.grade-horarios {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.opcao-horario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px 8px;
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  border-radius: 7px;
+  color: var(--cor-marfim);
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.opcao-horario:not(:disabled):hover {
+  border-color: var(--cor-dourado);
+  color: var(--cor-dourado);
+}
+
+.opcao-horario.selecionada {
+  background: var(--cor-dourado);
+  border-color: var(--cor-dourado);
+  color: var(--cor-preto);
+  font-weight: 600;
+}
+
+.opcao-horario.selecionada:hover {
+  color: var(--cor-preto);
+}
+
+.opcao-horario:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.aviso-horarios {
+  background: var(--cor-preto);
+  border: 1px solid var(--cor-alerta);
+  border-radius: 8px;
+  padding: 20px;
+  color: var(--cor-alerta);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Revisão dos dados do cliente */
+
+.dados-cliente-agendamento,
+.aviso-login-agendamento {
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 25px;
+  overflow-wrap: anywhere;
+}
+
+.dados-cliente-agendamento > svg,
+.aviso-login-agendamento > svg {
+  color: var(--cor-dourado);
+  margin-bottom: 20px;
+}
+
+.dados-cliente-agendamento h3,
+.aviso-login-agendamento h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.dados-cliente-agendamento p,
+.aviso-login-agendamento p {
+  color: var(--cor-prata);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.dados-cliente-agendamento strong {
+  color: var(--cor-marfim);
+}
+
+.acoes-login-agendamento {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+/* Avisos de pagamento */
+
+.aviso-pagamento-agendamento {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  background: rgba(201, 166, 107, 0.07);
+  border: 1px solid rgba(201, 166, 107, 0.3);
+  border-radius: 8px;
+  margin: 25px 0;
+}
+
+.aviso-pagamento-agendamento svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.aviso-pagamento-agendamento p {
+  color: var(--cor-prata);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Pagamento antecipado */
+
+.valor-pagamento-agendamento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background: var(--cor-preto);
+  border: 1px solid var(--cor-dourado);
+  border-radius: 12px;
+  padding: 35px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.valor-pagamento-agendamento svg {
+  color: var(--cor-dourado);
+}
+
+.valor-pagamento-agendamento span {
+  color: var(--cor-prata);
+  font-size: 14px;
+}
+
+.valor-pagamento-agendamento strong {
+  color: var(--cor-dourado);
+  font-size: 36px;
+}
+
+.confirmacao-pagamento {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--cor-marfim);
+  font-size: 14px;
+  line-height: 1.8;
+  cursor: pointer;
+}
+
+.confirmacao-pagamento input {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+/* Navegação entre etapas */
+
+.agendamento-navegacao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(201, 166, 107, 0.2);
+}
+
+.agendamento-navegacao .botao-primario {
+  margin-left: auto;
+}
+
+/* Resumo lateral */
+
+.resumo-agendamento {
+  position: sticky;
+  top: 115px;
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  border-radius: 14px;
+  padding: 28px;
+  min-width: 0;
+}
+
+.resumo-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(201, 166, 107, 0.2);
+}
+
+.resumo-cabecalho svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.resumo-cabecalho h2 {
+  color: var(--cor-dourado);
+  font-size: 20px;
+}
+
+.resumo-informacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 25px 0;
+}
+
+.resumo-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.resumo-item-icone {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(201, 166, 107, 0.1);
+  border-radius: 8px;
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.resumo-item-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.resumo-item-texto span {
+  color: var(--cor-prata);
+  font-size: 12px;
+}
+
+.resumo-item-texto strong {
+  color: var(--cor-marfim);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.resumo-observacoes {
+  background: var(--cor-preto);
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+.resumo-observacoes h3 {
+  color: var(--cor-dourado);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.resumo-observacoes p {
+  color: var(--cor-prata);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Resumo financeiro */
+
+.resumo-financeiro {
+  border-top: 1px solid rgba(201, 166, 107, 0.2);
+  padding-top: 25px;
+}
+
+.resumo-financeiro h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor-dourado);
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.resumo-valor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.resumo-valor span {
+  color: var(--cor-prata);
+}
+
+.resumo-valor strong {
+  white-space: nowrap;
+}
+
+.valor-dourado {
+  color: var(--cor-dourado);
+}
+
+.barra-pagamento {
+  margin: 25px 0;
+}
+
+.resumo-pagamento-agora {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  background: rgba(201, 166, 107, 0.07);
+  border: 1px solid var(--cor-dourado);
+  border-radius: 10px;
+}
+
+.resumo-pagamento-agora span {
+  font-size: 13px;
+  color: var(--cor-prata);
+}
+
+.resumo-pagamento-agora strong {
+  color: var(--cor-dourado);
+  font-size: 30px;
+}
+
+.resumo-pagamento-agora p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--cor-prata);
+}
+
+.resumo-sem-servico {
+  padding: 25px 15px;
+  text-align: center;
+  background: var(--cor-preto);
+  border-radius: 8px;
+}
+
+.resumo-sem-servico svg {
+  color: var(--cor-dourado);
+  margin-bottom: 15px;
+}
+
+.resumo-sem-servico p {
+  color: var(--cor-prata);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.resumo-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 25px;
+  color: var(--cor-prata);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.resumo-aviso svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+/* Confirmação do agendamento */
+
+.agendamento-grade.finalizado {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.agendamento-confirmado {
+  text-align: center;
+  padding: 25px 0;
+}
+
+.icone-confirmacao {
+  color: var(--cor-sucesso);
+  margin-bottom: 25px;
+}
+
+.agendamento-confirmado > h2 {
+  font-size: clamp(24px, 4vw, 34px);
+  margin-bottom: 20px;
+}
+
+.agendamento-confirmado > p {
+  color: var(--cor-prata);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.codigo-agendamento {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  background: var(--cor-preto);
+  border: 1px dashed var(--cor-dourado);
+  border-radius: 10px;
+  padding: 25px;
+  margin: 30px 0;
+}
+
+.codigo-agendamento span {
+  color: var(--cor-prata);
+  font-size: 13px;
+}
+
+.codigo-agendamento strong {
+  color: var(--cor-dourado);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.comprovante-agendamento {
+  text-align: left;
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 10px;
+  padding: 30px;
+}
+
+.comprovante-agendamento h3 {
+  color: var(--cor-dourado);
+  font-size: 21px;
+  margin-bottom: 25px;
+}
+
+.comprovante-agendamento p {
+  color: var(--cor-prata);
+  font-size: 14px;
+  line-height: 1.8;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(201, 166, 107, 0.1);
+  overflow-wrap: anywhere;
+}
+
+.comprovante-agendamento strong {
+  color: var(--cor-marfim);
+}
+
+.acoes-confirmacao {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* Responsividade */
+
+@media (max-width: 1100px) {
+
+  .agendamento-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resumo-agendamento {
+    position: static;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .agendamento-container {
+    padding: 35px 5% 65px;
+  }
+
+  .etapas-agendamento {
+    padding: 20px;
+  }
+
+  .lista-etapas-agendamento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px 10px;
+  }
+
+  .etapa-icone {
+    width: 45px;
+    height: 45px;
+  }
+
+  .etapa-titulo {
+    font-size: 11px;
+  }
+
+  .etapa-status {
+    font-size: 10px;
+  }
+
+  .agendamento-conteudo,
+  .resumo-agendamento {
+    padding: 22px;
+  }
+
+  .grade-horarios {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .opcao-servico,
+  .opcao-barbeiro,
+  .opcao-pagamento {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .opcao-servico {
+    flex-wrap: wrap;
+  }
+
+  .opcao-servico > strong {
+    font-size: 15px;
+  }
+
+}
+
+@media (max-width: 400px) {
+
+  .grade-horarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agendamento-navegacao {
+    flex-direction: column;
+  }
+
+  .agendamento-navegacao button {
+    width: 100%;
+  }
+
+  .resumo-valor {
+    font-size: 12px;
+  }
+
+  .comprovante-agendamento {
+    padding: 18px;
+  }
+
+}

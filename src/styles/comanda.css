@@ -1,0 +1,1607 @@
+/* ========================================
+   YM BARBER CONCEPT
+   Comandas digitais e autoatendimento
+   Luxury Gold | Smart Minimalist
+======================================== */
+
+/* ========================================
+   ESTRUTURA GERAL
+======================================== */
+
+.pagina-minha-comanda,
+.pagina-autoatendimento {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  min-width: 0;
+}
+
+.grade-minha-comanda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 25px;
+}
+
+.comanda-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* ========================================
+   IDENTIFICAÇÃO DA COMANDA
+======================================== */
+
+.comanda-identificacao,
+.comanda-servicos,
+.comanda-pedidos,
+.historico-comandas {
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.20);
+  border-radius: var(--borda-padrao);
+  padding: 25px;
+}
+
+.comanda-identificacao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(201, 166, 107, 0.15);
+}
+
+.comanda-titulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.comanda-titulo > svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.comanda-titulo h2 {
+  font-size: 22px;
+  color: var(--cor-marfim);
+  margin-bottom: 6px;
+}
+
+.comanda-codigo {
+  display: block;
+  color: var(--cor-prata);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.5px;
+}
+
+.comanda-dados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 22px;
+}
+
+.comanda-dados > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.comanda-dados svg {
+  color: var(--cor-dourado);
+}
+
+.comanda-dados span {
+  color: var(--cor-prata);
+  font-size: 12px;
+}
+
+.comanda-dados strong {
+  color: var(--cor-marfim);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   STATUS DAS COMANDAS E PEDIDOS
+======================================== */
+
+.status-comanda,
+.status-pedido {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-comanda.aberta,
+.status-comanda.fechada,
+.status-pedido.entregue {
+  color: #8AD5A8;
+  background: rgba(46, 157, 104, 0.12);
+  border: 1px solid rgba(46, 157, 104, 0.25);
+}
+
+.status-comanda.aguardando-pagamento,
+.status-pedido.em-preparacao {
+  color: var(--cor-alerta);
+  background: rgba(230, 180, 80, 0.10);
+  border: 1px solid rgba(230, 180, 80, 0.25);
+}
+
+.status-pedido.solicitado {
+  color: var(--cor-dourado);
+  background: rgba(201, 166, 107, 0.10);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+}
+
+.status-comanda.cancelada,
+.status-pedido.cancelado {
+  color: #F0A0A0;
+  background: rgba(217, 83, 79, 0.10);
+  border: 1px solid rgba(217, 83, 79, 0.25);
+}
+
+/* ========================================
+   SERVIÇOS CONTRATADOS
+======================================== */
+
+.comanda-servicos h2,
+.comanda-pedidos h2,
+.historico-comandas h2,
+.catalogo-autoatendimento h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+}
+
+.comanda-servicos h2 svg,
+.comanda-pedidos h2 svg,
+.historico-comandas h2 svg,
+.catalogo-autoatendimento h2 svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.lista-servicos-comanda {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.item-servico-comanda {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.12);
+  border-radius: 8px;
+}
+
+.item-servico-comanda > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.item-servico-comanda svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.item-servico-comanda strong {
+  font-size: 14px;
+}
+
+.item-servico-comanda > strong {
+  color: var(--cor-dourado);
+  white-space: nowrap;
+}
+
+/* ========================================
+   PEDIDOS DA COMANDA
+======================================== */
+
+.lista-pedidos-comanda {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.card-pedido-comanda {
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.14);
+  border-radius: 10px;
+  padding: 20px;
+  transition: border-color 0.2s ease;
+}
+
+.card-pedido-comanda:hover {
+  border-color: rgba(201, 166, 107, 0.40);
+}
+
+.pedido-comanda-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.pedido-comanda-produto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pedido-comanda-produto > svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.pedido-comanda-produto h3 {
+  font-family: var(--fonte-texto);
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.pedido-comanda-produto span {
+  color: var(--cor-prata);
+  font-size: 12px;
+}
+
+.pedido-comanda-dados {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.pedido-comanda-dados p {
+  color: var(--cor-prata);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pedido-comanda-dados strong {
+  color: var(--cor-marfim);
+}
+
+.pedido-comanda-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(201, 166, 107, 0.15);
+  padding-top: 15px;
+}
+
+.pedido-comanda-total span {
+  color: var(--cor-prata);
+  font-size: 13px;
+}
+
+.pedido-comanda-total strong {
+  color: var(--cor-dourado);
+  font-size: 17px;
+}
+
+.pedido-entregue-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8AD5A8;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.card-pedido-comanda .botao-cancelar {
+  margin-top: 16px;
+}
+
+/* ========================================
+   AÇÕES E FECHAMENTO
+======================================== */
+
+.comanda-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.comanda-aviso-pendencias {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  color: var(--cor-alerta);
+  background: rgba(230, 180, 80, 0.07);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.comanda-aviso-pendencias svg {
+  flex-shrink: 0;
+}
+
+.confirmar-fechamento-comanda {
+  width: 100%;
+  padding: 24px;
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  background: var(--cor-carvao);
+  border-radius: 10px;
+}
+
+.confirmar-fechamento-comanda > svg {
+  color: var(--cor-alerta);
+  margin-bottom: 12px;
+}
+
+.confirmar-fechamento-comanda h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.confirmar-fechamento-comanda p {
+  color: var(--cor-prata);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.comanda-aviso-pagamento {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(230, 180, 80, 0.30);
+  background: rgba(230, 180, 80, 0.07);
+}
+
+.comanda-aviso-pagamento > svg {
+  color: var(--cor-alerta);
+  flex-shrink: 0;
+}
+
+.comanda-aviso-pagamento h3 {
+  color: var(--cor-alerta);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.comanda-aviso-pagamento p {
+  color: var(--cor-prata);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   RESUMO FINANCEIRO
+======================================== */
+
+.resumo-comanda {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 25px;
+  min-width: 0;
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: var(--borda-padrao);
+  box-shadow: var(--sombra-padrao);
+}
+
+.resumo-comanda-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(201, 166, 107, 0.18);
+}
+
+.resumo-comanda-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  color: var(--cor-dourado);
+  background: rgba(201, 166, 107, 0.10);
+  flex-shrink: 0;
+}
+
+.resumo-comanda-cabecalho h2 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.resumo-comanda-cabecalho p {
+  color: var(--cor-prata);
+  font-size: 12px;
+}
+
+.resumo-comanda-valores,
+.resumo-comanda-totais {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.resumo-comanda-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.resumo-comanda-linha span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cor-prata);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.resumo-comanda-linha svg {
+  flex-shrink: 0;
+  color: var(--cor-dourado);
+}
+
+.resumo-comanda-linha strong {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.resumo-pedidos-pendentes {
+  background: rgba(230, 180, 80, 0.06);
+  padding: 12px;
+  border-radius: 7px;
+}
+
+.resumo-pedidos-pendentes span,
+.resumo-pedidos-pendentes strong,
+.resumo-pedidos-pendentes svg {
+  color: var(--cor-alerta);
+}
+
+.resumo-pedidos-pendentes p {
+  color: var(--cor-prata);
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.resumo-comanda-totais {
+  padding-top: 20px;
+  border-top: 1px solid rgba(201, 166, 107, 0.18);
+}
+
+.resumo-comanda-linha.total span,
+.resumo-comanda-linha.total strong {
+  color: var(--cor-marfim);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.resumo-comanda-linha.pago span,
+.resumo-comanda-linha.pago strong,
+.resumo-comanda-linha.pago svg {
+  color: #8AD5A8;
+}
+
+/* Barra de progresso */
+
+.resumo-comanda-progresso {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resumo-progresso-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--cor-prata);
+}
+
+.resumo-progresso-info strong {
+  color: var(--cor-dourado);
+}
+
+.resumo-progresso-barra {
+  height: 8px;
+  width: 100%;
+  border-radius: 20px;
+  background: var(--cor-grafite);
+  overflow: hidden;
+}
+
+.resumo-progresso-preenchimento {
+  height: 100%;
+  border-radius: 20px;
+  background: var(--cor-dourado);
+  transition: width 0.35s ease;
+}
+
+/* Saldo da comanda */
+
+.resumo-comanda-saldo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  background: rgba(201, 166, 107, 0.06);
+  border: 1px solid var(--cor-dourado);
+  border-radius: 10px;
+}
+
+.resumo-comanda-saldo > span {
+  color: var(--cor-prata);
+  font-size: 13px;
+}
+
+.resumo-comanda-saldo > strong {
+  font-size: clamp(24px, 3vw, 32px);
+  color: var(--cor-dourado);
+  overflow-wrap: anywhere;
+}
+
+.resumo-comanda-saldo.quitada {
+  background: rgba(46, 157, 104, 0.08);
+  border-color: var(--cor-sucesso);
+}
+
+.resumo-comanda-saldo.quitada strong,
+.resumo-comanda-saldo.quitada p {
+  color: #8AD5A8;
+}
+
+.resumo-comanda-saldo p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+/* Alerta financeiro */
+
+.resumo-comanda-alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 8px;
+  background: rgba(230, 180, 80, 0.08);
+  color: var(--cor-alerta);
+}
+
+.resumo-comanda-alerta > svg {
+  flex-shrink: 0;
+}
+
+.resumo-comanda-alerta strong {
+  font-size: 13px;
+}
+
+.resumo-comanda-alerta p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+
+/* Histórico de pagamentos */
+
+.resumo-comanda-pagamentos {
+  padding-top: 20px;
+  border-top: 1px solid rgba(201, 166, 107, 0.15);
+}
+
+.resumo-comanda-pagamentos h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--fonte-texto);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.resumo-comanda-pagamentos h3 svg {
+  color: var(--cor-dourado);
+}
+
+.lista-pagamentos-comanda {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-pagamento-comanda {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--cor-preto);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.pagamento-comanda-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pagamento-comanda-info > svg {
+  color: var(--cor-sucesso);
+  flex-shrink: 0;
+}
+
+.pagamento-comanda-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pagamento-comanda-info strong {
+  font-size: 12px;
+}
+
+.pagamento-comanda-info span,
+.pagamento-comanda-info small {
+  color: var(--cor-prata);
+  font-size: 10px;
+}
+
+.pagamento-comanda-valor {
+  color: #8AD5A8;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sem-pagamentos-comanda {
+  color: var(--cor-prata);
+  font-size: 13px;
+}
+
+.resumo-comanda-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(201, 166, 107, 0.15);
+}
+
+.resumo-comanda-aviso svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.resumo-comanda-aviso p {
+  color: var(--cor-prata);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   HISTÓRICO DE COMANDAS
+======================================== */
+
+.lista-historico-comandas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.card-historico-comanda {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.12);
+  border-radius: 9px;
+}
+
+.card-historico-comanda > svg {
+  color: var(--cor-dourado);
+}
+
+.card-historico-comanda > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.card-historico-comanda > div > strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.card-historico-comanda p {
+  color: var(--cor-prata);
+  font-size: 12px;
+}
+
+.card-historico-comanda > strong {
+  color: var(--cor-dourado);
+  white-space: nowrap;
+}
+
+/* ========================================
+   BANNER DO AUTOATENDIMENTO
+======================================== */
+
+.banner-autoatendimento {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 42px;
+  border: 1px solid rgba(201, 166, 107, 0.30);
+  border-radius: 14px;
+  background: linear-gradient(
+    125deg,
+    #101010,
+    #29241C,
+    #1C1C1C
+  );
+  overflow: hidden;
+}
+
+.banner-autoatendimento-conteudo {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.banner-autoatendimento h2 {
+  color: var(--cor-marfim);
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.3;
+  margin: 14px 0;
+}
+
+.banner-autoatendimento p {
+  color: var(--cor-prata);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.banner-autoatendimento-icone {
+  color: var(--cor-dourado);
+  opacity: 0.65;
+  padding: 25px;
+  flex-shrink: 0;
+}
+
+.autoatendimento-destaques {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.autoatendimento-destaques span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--cor-marfim);
+}
+
+.autoatendimento-destaques svg {
+  color: var(--cor-dourado);
+}
+
+/* ========================================
+   AVISOS DE DISPONIBILIDADE
+======================================== */
+
+.aviso-comanda-autoatendimento {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 23px;
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.20);
+  border-radius: 10px;
+}
+
+.aviso-comanda-autoatendimento > svg {
+  flex-shrink: 0;
+  color: var(--cor-dourado);
+}
+
+.aviso-comanda-autoatendimento.aberta {
+  border-color: rgba(46, 157, 104, 0.35);
+}
+
+.aviso-comanda-autoatendimento.aberta > svg {
+  color: var(--cor-sucesso);
+}
+
+.aviso-comanda-autoatendimento.aguardando > svg {
+  color: var(--cor-alerta);
+}
+
+.aviso-comanda-autoatendimento > div {
+  flex: 1;
+}
+
+.aviso-comanda-autoatendimento h3 {
+  font-family: var(--fonte-texto);
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.aviso-comanda-autoatendimento p {
+  color: var(--cor-prata);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.aviso-comanda-autoatendimento a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cor-dourado);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   FILTROS DO CATÁLOGO
+======================================== */
+
+.catalogo-autoatendimento {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.filtros-autoatendimento {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px;
+  border-radius: 10px;
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.15);
+}
+
+.categorias-autoatendimento {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.categoria-produto {
+  padding: 10px 17px;
+  border-radius: 30px;
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  color: var(--cor-prata);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.categoria-produto:hover {
+  color: var(--cor-dourado);
+  border-color: var(--cor-dourado);
+}
+
+.categoria-produto.ativa {
+  background: var(--cor-dourado);
+  color: var(--cor-preto);
+  border-color: var(--cor-dourado);
+  font-weight: 700;
+}
+
+.opcoes-filtro-autoatendimento {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.opcoes-filtro-autoatendimento .campo-formulario {
+  min-width: 220px;
+  margin: 0;
+}
+
+.opcoes-filtro-autoatendimento label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filtro-produtos-disponiveis {
+  color: var(--cor-prata);
+  font-size: 13px;
+  padding-bottom: 13px;
+  cursor: pointer;
+}
+
+.filtro-produtos-disponiveis input,
+.produto-aviso-idade input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+/* ========================================
+   GRADE DE PRODUTOS
+======================================== */
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+}
+
+.card-produto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.18);
+  border-radius: 12px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card-produto:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 166, 107, 0.65);
+  box-shadow: var(--sombra-padrao);
+}
+
+.produto-imagem {
+  position: relative;
+  height: 180px;
+  background: var(--cor-grafite);
+  overflow: hidden;
+}
+
+.produto-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.produto-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--cor-dourado);
+  background: radial-gradient(
+    ellipse at center,
+    #383025,
+    #1C1C1C
+  );
+}
+
+.produto-restricao {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 10px;
+  color: var(--cor-alerta);
+  background: var(--cor-preto);
+  border: 1px solid var(--cor-alerta);
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.produto-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 14px;
+  padding: 22px;
+}
+
+.produto-categoria {
+  color: var(--cor-dourado);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+}
+
+.produto-conteudo h3 {
+  color: var(--cor-marfim);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.produto-descricao {
+  color: var(--cor-prata);
+  font-size: 12px;
+  line-height: 1.8;
+  min-height: 44px;
+}
+
+.produto-preco {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.produto-preco strong {
+  color: var(--cor-dourado);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.produto-preco span {
+  color: var(--cor-prata);
+  font-size: 11px;
+}
+
+/* Disponibilidade */
+
+.produto-disponibilidade {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.produto-status-ponto {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.produto-disponibilidade.disponivel {
+  color: #8AD5A8;
+}
+
+.produto-disponibilidade.estoque-baixo {
+  color: var(--cor-alerta);
+}
+
+.produto-disponibilidade.sem-estoque,
+.produto-disponibilidade.inativo {
+  color: #F0A0A0;
+}
+
+/* ========================================
+   CONTROLE DE QUANTIDADE
+======================================== */
+
+.produto-quantidade {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(201, 166, 107, 0.12);
+}
+
+.produto-quantidade > span {
+  color: var(--cor-prata);
+  font-size: 12px;
+}
+
+.controle-quantidade {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.controle-quantidade button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  color: var(--cor-dourado);
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  transition: all 0.2s ease;
+}
+
+.controle-quantidade button:hover:not(:disabled) {
+  color: var(--cor-preto);
+  background: var(--cor-dourado);
+}
+
+.controle-quantidade strong {
+  min-width: 18px;
+  text-align: center;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.produto-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--cor-preto);
+  border-radius: 6px;
+}
+
+.produto-subtotal span {
+  color: var(--cor-prata);
+  font-size: 12px;
+}
+
+.produto-subtotal strong {
+  color: var(--cor-dourado);
+  font-size: 14px;
+}
+
+/* ========================================
+   RESTRIÇÃO DE IDADE
+======================================== */
+
+.produto-aviso-idade {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(230, 180, 80, 0.06);
+  border: 1px solid rgba(230, 180, 80, 0.20);
+  border-radius: 7px;
+}
+
+.produto-aviso-idade > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--cor-alerta);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.produto-aviso-idade svg {
+  flex-shrink: 0;
+}
+
+.produto-aviso-idade label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.produto-aviso-idade small {
+  color: var(--cor-prata);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   BOTÕES E MENSAGENS
+======================================== */
+
+.botao-solicitar-produto {
+  width: 100%;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.pagina-minha-comanda button:disabled,
+.pagina-autoatendimento button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.produto-mensagem-sucesso,
+.produto-mensagem-erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.produto-mensagem-sucesso {
+  color: #8AD5A8;
+  background: rgba(46, 157, 104, 0.10);
+}
+
+.produto-mensagem-erro {
+  color: #F0A0A0;
+  background: rgba(217, 83, 79, 0.10);
+}
+
+.produto-mensagem-sucesso svg,
+.produto-mensagem-erro svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   RESUMO DO AUTOATENDIMENTO
+======================================== */
+
+.resumo-autoatendimento {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 25px;
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  border-radius: 12px;
+}
+
+.resumo-autoatendimento-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  background: rgba(201, 166, 107, 0.10);
+  color: var(--cor-dourado);
+  border-radius: 10px;
+}
+
+.resumo-autoatendimento-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.resumo-autoatendimento-info h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.resumo-autoatendimento-info p {
+  color: var(--cor-marfim);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.resumo-autoatendimento-info small {
+  color: var(--cor-prata);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.resumo-autoatendimento-valor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resumo-autoatendimento-valor span {
+  color: var(--cor-prata);
+  font-size: 12px;
+}
+
+.resumo-autoatendimento-valor strong {
+  color: var(--cor-dourado);
+  font-size: 24px;
+}
+
+/* ========================================
+   AVISO DE CONSUMO RESPONSÁVEL
+======================================== */
+
+.autoatendimento-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 22px;
+  border-radius: 10px;
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.15);
+}
+
+.autoatendimento-aviso > svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.autoatendimento-aviso h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.autoatendimento-aviso p {
+  color: var(--cor-prata);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 7px;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1400px) {
+
+  .grade-minha-comanda {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 18px;
+  }
+
+  .grade-produtos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resumo-comanda {
+    padding: 20px;
+  }
+
+}
+
+@media (max-width: 1100px) {
+
+  .grade-minha-comanda {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resumo-comanda {
+    position: static;
+  }
+
+  .banner-autoatendimento {
+    padding: 30px;
+  }
+
+  .card-historico-comanda {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .card-historico-comanda > .botao-secundario {
+    justify-content: center;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .pagina-minha-comanda,
+  .pagina-autoatendimento {
+    gap: 20px;
+  }
+
+  .comanda-identificacao,
+  .comanda-servicos,
+  .comanda-pedidos,
+  .historico-comandas,
+  .resumo-comanda {
+    padding: 18px;
+  }
+
+  .comanda-dados {
+    gap: 16px;
+  }
+
+  .banner-autoatendimento {
+    padding: 25px;
+  }
+
+  .banner-autoatendimento-icone {
+    display: none;
+  }
+
+  .autoatendimento-destaques {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .aviso-comanda-autoatendimento {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .aviso-comanda-autoatendimento a {
+    width: 100%;
+  }
+
+  .grade-produtos {
+    gap: 14px;
+  }
+
+  .produto-conteudo {
+    padding: 16px;
+  }
+
+  .produto-imagem {
+    height: 145px;
+  }
+
+  .produto-conteudo h3 {
+    font-size: 17px;
+  }
+
+  .produto-preco strong {
+    font-size: 21px;
+  }
+
+  .resumo-autoatendimento {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .resumo-autoatendimento > .botao-primario {
+    width: 100%;
+    justify-content: center;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .grade-produtos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .produto-imagem {
+    height: 190px;
+  }
+
+  .comanda-dados {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .comanda-titulo h2 {
+    font-size: 19px;
+  }
+
+  .comanda-acoes > a,
+  .comanda-acoes > button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .card-pedido-comanda {
+    padding: 15px;
+  }
+
+  .pedido-comanda-topo {
+    flex-direction: column;
+  }
+
+  .filtros-autoatendimento {
+    padding: 15px;
+  }
+
+  .opcoes-filtro-autoatendimento {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .opcoes-filtro-autoatendimento .campo-formulario {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .categoria-produto {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .card-historico-comanda {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .card-historico-comanda > button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .resumo-autoatendimento-valor {
+    width: 100%;
+  }
+
+  .item-servico-comanda {
+    padding: 12px;
+  }
+
+  .item-servico-comanda strong {
+    font-size: 12px;
+  }
+
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .card-produto,
+  .card-pedido-comanda,
+  .categoria-produto,
+  .controle-quantidade button,
+  .resumo-progresso-preenchimento {
+    transition: none;
+  }
+
+  .card-produto:hover {
+    transform: none;
+  }
+
+}
+
+/* Identidade visual do catálogo */
+.banner-autoatendimento-icone {
+  flex: 0 1 42%;
+  min-width: 0;
+  padding: 0;
+  opacity: 1;
+}
+.banner-autoatendimento-icone img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 166, 107, 0.4);
+}
+.produto-imagem {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #101010;
+  border-bottom: 1px solid rgba(201, 166, 107, 0.25);
+}
+.produto-imagem img {
+  object-fit: contain;
+  object-position: center;
+}
+.produto-restricao { z-index: 1; }
+@media (max-width: 768px) {
+  .banner-autoatendimento { flex-direction: column; align-items: stretch; }
+  .banner-autoatendimento-icone { display: block; flex: auto; }
+}

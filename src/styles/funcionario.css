@@ -1,0 +1,1946 @@
+
+/* =========================================
+   YM BARBER CONCEPT
+   PAINEL DO FUNCIONÁRIO
+========================================= */
+
+.layout-funcionario {
+    min-height: 100vh;
+    background: var(--cor-preto);
+    color: var(--cor-marfim);
+}
+
+.layout-funcionario button,
+.layout-funcionario input,
+.layout-funcionario select,
+.layout-funcionario textarea {
+    font-family: var(--fonte-texto);
+}
+
+.layout-funcionario button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* MENU LATERAL */
+
+.sidebar-funcionario {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 270px;
+    height: 100dvh;
+    background: #151515;
+    border-right: 1px solid rgba(201, 166, 107, 0.18);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 17px;
+    overflow-y: auto;
+    z-index: 1100;
+    scrollbar-width: thin;
+    scrollbar-color: #51432e transparent;
+}
+
+.sidebar-funcionario-marca {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px 24px;
+    border-bottom: 1px solid rgba(201, 166, 107, 0.18);
+}
+
+.sidebar-funcionario-fechar {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--cor-dourado);
+}
+
+.sidebar-funcionario-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    padding: 15px 10px;
+    background: var(--cor-carvao);
+    border: 1px solid rgba(201, 166, 107, 0.15);
+    border-radius: 10px;
+}
+
+.sidebar-funcionario-simbolo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--cor-dourado);
+    background: rgba(201, 166, 107, 0.1);
+    border-radius: 9px;
+}
+
+.sidebar-funcionario-identificacao strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.sidebar-funcionario-identificacao span {
+    font-size: 11px;
+    color: var(--cor-prata);
+}
+
+.sidebar-funcionario-menu,
+.sidebar-funcionario-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-funcionario-etiqueta {
+    color: var(--cor-prata);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: 600;
+    padding: 12px 10px;
+}
+
+.sidebar-funcionario-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    min-height: 45px;
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--cor-prata);
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.sidebar-funcionario-link > svg {
+    flex-shrink: 0;
+    color: var(--cor-dourado);
+}
+
+.sidebar-funcionario-link span {
+    flex: 1;
+}
+
+.sidebar-funcionario-link:hover {
+    background: rgba(201, 166, 107, 0.08);
+    color: var(--cor-marfim);
+}
+
+.sidebar-funcionario-link.ativo {
+    background: var(--cor-dourado);
+    color: var(--cor-preto);
+    font-weight: 700;
+}
+
+.sidebar-funcionario-link.ativo svg {
+    color: var(--cor-preto);
+}
+
+.sidebar-funcionario-seta {
+    opacity: 0.45;
+}
+
+.sidebar-funcionario-acoes {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(201, 166, 107, 0.15);
+}
+
+.sidebar-funcionario-sair,
+.sidebar-funcionario-sair > svg {
+    color: var(--cor-erro);
+}
+
+.sidebar-funcionario-rodape {
+    margin-top: auto;
+    padding: 30px 10px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-funcionario-rodape strong {
+    color: var(--cor-dourado);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.sidebar-funcionario-rodape span,
+.sidebar-funcionario-rodape small {
+    color: var(--cor-prata);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.funcionario-area-principal {
+    margin-left: 270px;
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.funcionario-conteudo {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 32px;
+    flex: 1;
+}
+
+.funcionario-conteudo > section {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-width: 0;
+}
+
+.funcionario-rodape {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 24px 32px;
+    border-top: 1px solid rgba(201, 166, 107, 0.15);
+    color: var(--cor-prata);
+    font-size: 11px;
+}
+
+.overlay-funcionario {
+    display: none;
+}
+
+/* CABEÇALHO */
+
+.header-funcionario {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    min-height: 82px;
+    padding: 16px 30px;
+    background: rgba(21, 21, 21, 0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(201, 166, 107, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-funcionario-esquerda,
+.header-funcionario-direita,
+.header-funcionario-titulo,
+.header-funcionario-perfil,
+.header-funcionario-data {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.header-funcionario-titulo > svg,
+.header-funcionario-data > svg {
+    color: var(--cor-dourado);
+    flex-shrink: 0;
+}
+
+.header-funcionario-titulo strong,
+.header-funcionario-usuario strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.header-funcionario-titulo span,
+.header-funcionario-usuario span {
+    font-size: 11px;
+    color: var(--cor-prata);
+}
+
+.header-funcionario-data {
+    color: var(--cor-prata);
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.header-funcionario-perfil {
+    border-left: 1px solid rgba(201, 166, 107, 0.2);
+    padding-left: 20px;
+}
+
+.avatar-funcionario {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--cor-dourado);
+    color: var(--cor-preto);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.header-funcionario-seta {
+    color: var(--cor-dourado);
+}
+
+.botao-menu-funcionario {
+    display: none;
+    color: var(--cor-dourado);
+    background: transparent;
+    border: none;
+}
+
+/* TÍTULOS E APRESENTAÇÃO */
+
+.funcionario-boas-vindas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.funcionario-boas-vindas h1 {
+    font-size: clamp(25px, 3vw, 38px);
+    color: var(--cor-marfim);
+    margin: 10px 0 12px;
+}
+
+.funcionario-boas-vindas p {
+    color: var(--cor-prata);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.funcionario-boas-vindas > a {
+    flex-shrink: 0;
+}
+
+.layout-funcionario .etiqueta-secao {
+    color: var(--cor-dourado);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.data-operacional {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--cor-dourado);
+    padding: 13px 18px;
+    background: var(--cor-carvao);
+    border: 1px solid rgba(201, 166, 107, 0.25);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* BANNER PROFISSIONAL */
+
+.banner-funcionario {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    border-radius: 13px;
+    border: 1px solid rgba(201, 166, 107, 0.3);
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(201, 166, 107, 0.12),
+            transparent 65%
+        ),
+        linear-gradient(135deg, #222222, #151515);
+}
+
+.banner-funcionario-icone {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(201, 166, 107, 0.4);
+    border-radius: 14px;
+    background: rgba(201, 166, 107, 0.08);
+    color: var(--cor-dourado);
+}
+
+.banner-funcionario-conteudo {
+    flex: 1;
+}
+
+.banner-funcionario-conteudo > span {
+    color: var(--cor-dourado);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.banner-funcionario-conteudo h2 {
+    font-size: clamp(22px, 2.5vw, 30px);
+    margin: 10px 0;
+}
+
+.banner-funcionario-conteudo p,
+.banner-funcionario-conteudo small {
+    color: var(--cor-prata);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.banner-funcionario-codigo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-left: 25px;
+    border-left: 1px solid rgba(201, 166, 107, 0.2);
+}
+
+.banner-funcionario-codigo > span {
+    font-size: 11px;
+    color: var(--cor-prata);
+}
+
+.banner-funcionario-codigo > strong {
+    color: var(--cor-dourado);
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.funcionario-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--cor-sucesso) !important;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* INDICADORES */
+
+.grade-indicadores-funcionario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 17px;
+}
+
+.card-indicador-funcionario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid rgba(201, 166, 107, 0.16);
+    border-radius: 11px;
+    background: var(--cor-carvao);
+    transition: 0.2s ease;
+}
+
+.card-indicador-funcionario:hover {
+    border-color: rgba(201, 166, 107, 0.5);
+    transform: translateY(-2px);
+}
+
+.indicador-funcionario-icone,
+.atalho-funcionario-icone,
+.item-operacional-icone {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    color: var(--cor-dourado);
+    background: rgba(201, 166, 107, 0.09);
+}
+
+.card-indicador-funcionario > span {
+    color: var(--cor-prata);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.card-indicador-funcionario > strong {
+    font-size: clamp(23px, 2.5vw, 31px);
+    color: var(--cor-marfim);
+    overflow-wrap: anywhere;
+}
+
+.card-indicador-funcionario > small {
+    color: var(--cor-prata);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* CARTÕES OPERACIONAIS */
+
+.grade-operacional-funcionario,
+.grade-jornada-funcionario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card-operacional,
+.card-reserva-funcionario,
+.card-comanda-funcionario,
+.card-pedido-funcionario,
+.card-perfil-funcionario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid rgba(201, 166, 107, 0.16);
+    border-radius: 12px;
+    background: var(--cor-carvao);
+}
+
+.funcionario-secao-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.funcionario-secao-cabecalho h2 {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.funcionario-secao-cabecalho .etiqueta-secao {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.funcionario-secao-cabecalho > svg {
+    color: var(--cor-dourado);
+    flex-shrink: 0;
+}
+
+.card-operacional > p {
+    color: var(--cor-prata);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.lista-operacional {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-operacional {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    border: 1px solid rgba(201, 166, 107, 0.1);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.item-operacional-dados {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+}
+
+.item-operacional-dados strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.item-operacional-dados span,
+.item-operacional-dados small {
+    font-size: 11px;
+    color: var(--cor-prata);
+    line-height: 1.5;
+}
+
+.item-operacional-valor {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.item-operacional-valor strong {
+    color: var(--cor-dourado);
+    font-size: 15px;
+}
+
+.item-operacional-valor span {
+    font-size: 11px;
+    color: var(--cor-prata);
+}
+
+.estoque-alerta {
+    color: var(--cor-alerta);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ESTADOS VAZIOS */
+
+.funcionario-estado-vazio {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px dashed rgba(201, 166, 107, 0.23);
+    border-radius: 10px;
+    background: rgba(201, 166, 107, 0.025);
+}
+
+.funcionario-estado-vazio > svg {
+    color: var(--cor-dourado);
+    opacity: 0.8;
+}
+
+.funcionario-estado-vazio h3 {
+    font-size: 17px;
+}
+
+.funcionario-estado-vazio p {
+    max-width: 380px;
+    color: var(--cor-prata);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ACESSO RÁPIDO */
+
+.funcionario-acesso-rapido {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.grade-atalhos-funcionario {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.card-atalho-funcionario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background: var(--cor-carvao);
+    border: 1px solid rgba(201, 166, 107, 0.16);
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.card-atalho-funcionario:hover {
+    border-color: var(--cor-dourado);
+    transform: translateY(-3px);
+}
+
+.card-atalho-funcionario > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-atalho-funcionario h3 {
+    font-family: var(--fonte-texto);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.card-atalho-funcionario p {
+    color: var(--cor-prata);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.card-atalho-funcionario > svg {
+    color: var(--cor-dourado);
+    flex-shrink: 0;
+}
+
+/* FILTROS E FORMULÁRIOS */
+
+.filtros-funcionario {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid rgba(201, 166, 107, 0.15);
+    border-radius: 10px;
+    background: var(--cor-carvao);
+}
+
+.busca-funcionario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 240px;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0 13px;
+    background: #141414;
+    border: 1px solid rgba(201, 166, 107, 0.22);
+    border-radius: 7px;
+}
+
+.busca-funcionario svg {
+    color: var(--cor-dourado);
+    flex-shrink: 0;
+}
+
+.busca-funcionario input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--cor-marfim);
+    font-size: 12px;
+}
+
+.busca-funcionario:focus-within {
+    border-color: var(--cor-dourado);
+}
+
+.layout-funcionario .campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    margin: 0;
+}
+
+.layout-funcionario .campo-formulario label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--cor-prata);
+}
+
+.layout-funcionario .campo-formulario input,
+.layout-funcionario .campo-formulario select,
+.layout-funcionario .campo-formulario textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px;
+    background: #141414;
+    color: var(--cor-marfim);
+    border: 1px solid rgba(201, 166, 107, 0.22);
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.layout-funcionario .campo-formulario textarea {
+    resize: vertical;
+}
+
+.layout-funcionario input[type="checkbox"] {
+    accent-color: var(--cor-dourado);
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.total-registros-funcionario {
+    font-size: 12px;
+    color: var(--cor-prata);
+}
+
+/* RESERVAS E RECEPÇÃO */
+
+.lista-reservas-funcionario,
+.lista-comandas-funcionario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.reserva-funcionario-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.reserva-cliente {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.reserva-cliente-avatar {
+    display: grid;
+    place-items: center;
+    width: 51px;
+    height: 51px;
+    flex-shrink: 0;
+    border: 1px solid rgba(201, 166, 107, 0.25);
+    border-radius: 11px;
+    background: rgba(201, 166, 107, 0.08);
+    color: var(--cor-dourado);
+}
+
+.reserva-cliente h3 {
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.reserva-cliente span {
+    color: var(--cor-prata);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.grade-dados-reserva {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.grade-dados-reserva > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    min-width: 0;
+    background: #151515;
+    border: 1px solid rgba(201, 166, 107, 0.1);
+    border-radius: 8px;
+}
+
+.grade-dados-reserva svg {
+    color: var(--cor-dourado);
+}
+
+.grade-dados-reserva span {
+    font-size: 11px;
+    color: var(--cor-prata);
+}
+
+.grade-dados-reserva strong {
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.detalhes-reserva-funcionario {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.16);
+    border-radius: 8px;
+    border: 1px solid rgba(201, 166, 107, 0.1);
+}
+
+.detalhes-reserva-funcionario p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--cor-prata);
+    overflow-wrap: anywhere;
+}
+
+.detalhes-reserva-funcionario strong {
+    color: var(--cor-marfim);
+}
+
+.detalhes-reserva-funcionario svg {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 5px;
+    color: var(--cor-dourado);
+}
+
+.recepcao-confirmada {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px;
+    background: rgba(46, 157, 104, 0.07);
+    border: 1px solid rgba(46, 157, 104, 0.25);
+    border-radius: 9px;
+}
+
+.recepcao-confirmada > svg {
+    color: var(--cor-sucesso);
+    flex-shrink: 0;
+}
+
+.recepcao-confirmada > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.recepcao-confirmada strong {
+    color: var(--cor-sucesso);
+    font-size: 13px;
+}
+
+.recepcao-confirmada p,
+.recepcao-confirmada small {
+    color: var(--cor-prata);
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* BOTÕES E CONFIRMAÇÕES */
+
+.acoes-funcionario {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.layout-funcionario .botao-primario,
+.layout-funcionario .botao-secundario,
+.layout-funcionario .botao-cancelar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 12px 17px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 7px;
+    transition: 0.2s ease;
+}
+
+.layout-funcionario .botao-primario {
+    background: var(--cor-dourado);
+    color: var(--cor-preto);
+    border: 1px solid var(--cor-dourado);
+}
+
+.layout-funcionario .botao-primario:hover:not(:disabled) {
+    background: #dfbf88;
+}
+
+.layout-funcionario .botao-secundario {
+    background: transparent;
+    color: var(--cor-dourado);
+    border: 1px solid rgba(201, 166, 107, 0.5);
+}
+
+.layout-funcionario .botao-secundario:hover:not(:disabled) {
+    background: rgba(201, 166, 107, 0.09);
+}
+
+.layout-funcionario .botao-cancelar {
+    color: var(--cor-erro);
+    background: rgba(217, 83, 79, 0.06);
+    border: 1px solid rgba(217, 83, 79, 0.35);
+}
+
+.layout-funcionario .botao-cancelar:hover:not(:disabled) {
+    background: rgba(217, 83, 79, 0.15);
+}
+
+.confirmacao-operacional {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 20px;
+    border: 1px solid rgba(201, 166, 107, 0.4);
+    border-radius: 9px;
+    background: rgba(201, 166, 107, 0.06);
+}
+
+.confirmacao-operacional > svg {
+    color: var(--cor-dourado);
+}
+
+.confirmacao-operacional h3 {
+    font-size: 17px;
+}
+
+.confirmacao-operacional p,
+.confirmacao-operacional small {
+    color: var(--cor-prata);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* STATUS OPERACIONAIS */
+
+.status-operacional {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border-radius: 6px;
+    border: 1px solid rgba(201, 166, 107, 0.25);
+    background: rgba(201, 166, 107, 0.07);
+    color: var(--cor-dourado);
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.status-operacional.disponivel,
+.status-operacional.entregue,
+.status-operacional.fechada {
+    color: var(--cor-sucesso);
+    background: rgba(46, 157, 104, 0.08);
+    border-color: rgba(46, 157, 104, 0.25);
+}
+
+.status-operacional.cancelada,
+.status-operacional.cancelado,
+.status-operacional.sem-estoque {
+    color: var(--cor-erro);
+    background: rgba(217, 83, 79, 0.08);
+    border-color: rgba(217, 83, 79, 0.25);
+}
+
+.status-operacional.estoque-baixo,
+.status-operacional.aguardando-pagamento,
+.status-operacional.em-preparacao {
+    color: var(--cor-alerta);
+    background: rgba(230, 180, 80, 0.08);
+    border-color: rgba(230, 180, 80, 0.25);
+}
+
+.status-operacional.inativo {
+    color: var(--cor-prata);
+    background: rgba(168, 173, 181, 0.08);
+    border-color: rgba(168, 173, 181, 0.2);
+}
+
+/* COMANDAS E PAGAMENTOS */
+
+.detalhes-comanda-funcionario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.formulario-pagamento-funcionario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    background: #151515;
+    border: 1px solid rgba(201, 166, 107, 0.25);
+    border-radius: 10px;
+}
+
+.formulario-pagamento-funcionario h3 {
+    font-size: 19px;
+}
+
+.formulario-pagamento-funcionario p {
+    color: var(--cor-prata);
+    font-size: 14px;
+}
+
+.formulario-pagamento-funcionario p strong {
+    color: var(--cor-dourado);
+}
+
+.confirmacao-pagamento {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--cor-marfim);
+    line-height: 1.7;
+}
+
+/* PEDIDOS */
+
+.grade-pedidos-funcionario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pedido-produto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pedido-produto-info > span {
+    color: var(--cor-dourado);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.pedido-produto-info h2 {
+    font-size: 23px;
+}
+
+.pedido-produto-info strong {
+    font-size: 13px;
+    color: var(--cor-prata);
+}
+
+.pedido-produto-info p {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cor-dourado);
+}
+
+.aviso-maioridade {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid rgba(230, 180, 80, 0.25);
+    background: rgba(230, 180, 80, 0.06);
+    border-radius: 7px;
+    color: var(--cor-alerta);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.aviso-maioridade svg {
+    flex-shrink: 0;
+}
+
+/* ESTOQUE */
+
+.grade-grupos-estoque {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.card-grupo-estoque {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 24px;
+    background: var(--cor-carvao);
+    color: var(--cor-marfim);
+    border: 1px solid rgba(201, 166, 107, 0.16);
+    border-radius: 11px;
+    text-align: left;
+    transition: 0.2s ease;
+}
+
+.card-grupo-estoque:hover,
+.card-grupo-estoque.ativo {
+    border-color: var(--cor-dourado);
+    background: rgba(201, 166, 107, 0.07);
+}
+
+.card-grupo-estoque svg,
+.card-grupo-estoque strong {
+    color: var(--cor-dourado);
+}
+
+.card-grupo-estoque h3 {
+    font-size: 16px;
+}
+
+.card-grupo-estoque strong {
+    font-size: 29px;
+}
+
+.card-grupo-estoque span {
+    font-size: 11px;
+    color: var(--cor-prata);
+    line-height: 1.6;
+}
+
+.abas-operacionais {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid rgba(201, 166, 107, 0.2);
+}
+
+.abas-operacionais button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 20px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--cor-prata);
+    font-size: 13px;
+}
+
+.abas-operacionais button.ativo {
+    color: var(--cor-dourado);
+    border-bottom-color: var(--cor-dourado);
+}
+
+/* TABELAS */
+
+.tabela-operacional-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid rgba(201, 166, 107, 0.17);
+    border-radius: 10px;
+    background: var(--cor-carvao);
+    scrollbar-width: thin;
+}
+
+.tabela-operacional {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-operacional th {
+    padding: 17px;
+    background: #242424;
+    color: var(--cor-dourado);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabela-operacional td {
+    padding: 17px;
+    border-top: 1px solid rgba(201, 166, 107, 0.09);
+    color: var(--cor-prata);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.tabela-operacional tbody tr:hover {
+    background: rgba(201, 166, 107, 0.035);
+}
+
+.tabela-operacional td strong {
+    color: var(--cor-marfim);
+}
+
+.produto-tabela-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 150px;
+}
+
+.produto-tabela-info small,
+.produto-tabela-info span {
+    font-size: 10px;
+    color: var(--cor-prata);
+}
+
+.tipo-movimentacao {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.tipo-movimentacao svg {
+    color: var(--cor-dourado);
+}
+
+/* CONSUMO INTERNO */
+
+.grade-consumo-interno {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.card-consumo-interno {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid rgba(201, 166, 107, 0.16);
+    border-radius: 11px;
+    background: var(--cor-carvao);
+}
+
+.consumo-produto-icone {
+    display: grid;
+    place-items: center;
+    min-height: 120px;
+    border-radius: 9px;
+    background: radial-gradient(
+        ellipse,
+        rgba(201, 166, 107, 0.12),
+        #151515
+    );
+    color: var(--cor-dourado);
+}
+
+.card-consumo-interno > span {
+    color: var(--cor-dourado);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.card-consumo-interno h3 {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.card-consumo-interno p {
+    flex: 1;
+    font-size: 12px;
+    color: var(--cor-prata);
+    line-height: 1.7;
+}
+
+.card-consumo-interno > strong {
+    font-size: 12px;
+    color: var(--cor-dourado);
+}
+
+.controle-quantidade-interno {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px;
+    background: #141414;
+    border: 1px solid rgba(201, 166, 107, 0.18);
+    border-radius: 8px;
+}
+
+.controle-quantidade-interno button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(201, 166, 107, 0.2);
+    border-radius: 6px;
+    color: var(--cor-dourado);
+    background: var(--cor-carvao);
+}
+
+/* JORNADA DE TRABALHO */
+
+.relogio-jornada-funcionario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 30px 15px;
+    border: 1px solid rgba(201, 166, 107, 0.2);
+    border-radius: 11px;
+    background: #141414;
+}
+
+.relogio-jornada-funcionario svg {
+    color: var(--cor-dourado);
+}
+
+.relogio-jornada-funcionario strong {
+    color: var(--cor-dourado);
+    font-size: clamp(30px, 4vw, 48px);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 3px;
+}
+
+.relogio-jornada-funcionario span {
+    color: var(--cor-prata);
+    font-size: 12px;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+.situacao-jornada-funcionario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: #151515;
+    border-radius: 8px;
+}
+
+.situacao-jornada-funcionario span {
+    color: var(--cor-prata);
+    font-size: 12px;
+}
+
+.situacao-jornada-funcionario strong {
+    color: var(--cor-dourado);
+    font-size: 20px;
+}
+
+.grade-jornada-funcionario form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.upload-funcionario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px;
+    border: 1px dashed rgba(201, 166, 107, 0.45);
+    border-radius: 9px;
+    background: rgba(201, 166, 107, 0.035);
+    text-align: center;
+    cursor: pointer;
+}
+
+.upload-funcionario svg {
+    color: var(--cor-dourado);
+}
+
+.upload-funcionario strong {
+    font-size: 13px;
+}
+
+.upload-funcionario small {
+    color: var(--cor-prata);
+    font-size: 10px;
+}
+
+.upload-funcionario input {
+    width: 100%;
+    max-width: 100%;
+    color: var(--cor-prata);
+    font-size: 11px;
+}
+
+.upload-funcionario input::file-selector-button {
+    padding: 9px 12px;
+    margin-right: 10px;
+    background: var(--cor-dourado);
+    color: var(--cor-preto);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.foto-jornada-funcionario {
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 9px;
+    background: #141414;
+}
+
+.lista-jornadas-funcionario {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.item-jornada-funcionario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid rgba(201, 166, 107, 0.13);
+    border-radius: 9px;
+    background: #151515;
+}
+
+.item-jornada-funcionario h3 {
+    color: var(--cor-dourado);
+    font-size: 17px;
+}
+
+.item-jornada-funcionario p {
+    font-size: 12px;
+    color: var(--cor-prata);
+    line-height: 1.7;
+}
+
+.detalhes-intervalo {
+    padding: 14px;
+    border: 1px solid rgba(201, 166, 107, 0.13);
+    border-radius: 7px;
+}
+
+.detalhes-intervalo summary {
+    color: var(--cor-dourado);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.detalhes-intervalo p {
+    margin-top: 10px;
+}
+
+.fotos-intervalo-funcionario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.fotos-intervalo-funcionario img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background: #101010;
+    border-radius: 8px;
+}
+
+/* PERFIL PROFISSIONAL */
+
+.grade-perfil-funcionario {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.card-perfil-funcionario {
+    align-items: center;
+    text-align: center;
+}
+
+.perfil-funcionario-avatar {
+    display: grid;
+    place-items: center;
+    width: 125px;
+    height: 125px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 2px solid var(--cor-dourado);
+    background: rgba(201, 166, 107, 0.08);
+    color: var(--cor-dourado);
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.perfil-funcionario-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-perfil-funcionario h2 {
+    font-size: 23px;
+}
+
+.card-perfil-funcionario > p,
+.card-perfil-funcionario > small {
+    color: var(--cor-prata);
+    font-size: 12px;
+}
+
+.perfil-funcionario-dados {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.perfil-funcionario-dados > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    border: 1px solid rgba(201, 166, 107, 0.1);
+    border-radius: 8px;
+    background: #151515;
+}
+
+.perfil-funcionario-dados svg {
+    color: var(--cor-dourado);
+}
+
+.perfil-funcionario-dados span {
+    color: var(--cor-prata);
+    font-size: 11px;
+}
+
+.perfil-funcionario-dados strong {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.formulario-perfil-funcionario {
+    gap: 24px;
+}
+
+.formulario-perfil-funcionario > small {
+    font-size: 11px;
+    color: var(--cor-prata);
+}
+
+.preferencia-funcionario {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid rgba(201, 166, 107, 0.15);
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* AVISOS ACADÊMICOS */
+
+.funcionario-aviso-academico {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 19px;
+    background: rgba(201, 166, 107, 0.035);
+    border: 1px solid rgba(201, 166, 107, 0.16);
+    border-radius: 9px;
+}
+
+.funcionario-aviso-academico svg {
+    color: var(--cor-dourado);
+    flex-shrink: 0;
+}
+
+.funcionario-aviso-academico p {
+    font-size: 11px;
+    color: var(--cor-prata);
+    line-height: 1.8;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1450px) {
+
+    .grade-atalhos-funcionario,
+    .grade-consumo-interno {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .header-funcionario-data {
+        display: none;
+    }
+
+}
+
+@media (max-width: 1200px) {
+
+    .funcionario-conteudo {
+        padding: 24px;
+    }
+
+    .grade-operacional-funcionario {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-dados-reserva {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grade-perfil-funcionario {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .sidebar-funcionario {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar-funcionario.aberta {
+        transform: translateX(0);
+    }
+
+    .sidebar-funcionario-fechar,
+    .botao-menu-funcionario {
+        display: grid;
+        place-items: center;
+    }
+
+    .funcionario-area-principal {
+        margin-left: 0;
+    }
+
+    .overlay-funcionario {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        background: rgba(0, 0, 0, 0.7);
+        border: none;
+    }
+
+    .header-funcionario {
+        padding: 15px 24px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .funcionario-conteudo {
+        padding: 20px 16px;
+    }
+
+    .funcionario-conteudo > section {
+        gap: 20px;
+    }
+
+    .funcionario-boas-vindas {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .banner-funcionario {
+        flex-wrap: wrap;
+        padding: 22px;
+        gap: 18px;
+    }
+
+    .banner-funcionario-icone {
+        width: 65px;
+        height: 65px;
+    }
+
+    .banner-funcionario-codigo {
+        width: 100%;
+        padding: 18px 0 0;
+        border-left: none;
+        border-top: 1px solid rgba(201, 166, 107, 0.2);
+    }
+
+    .grade-indicadores-funcionario {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card-indicador-funcionario {
+        padding: 17px;
+    }
+
+    .grade-jornada-funcionario,
+    .grade-pedidos-funcionario {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-grupos-estoque {
+        grid-template-columns: 1fr;
+    }
+
+    .card-operacional,
+    .card-reserva-funcionario,
+    .card-comanda-funcionario,
+    .card-pedido-funcionario,
+    .card-perfil-funcionario {
+        padding: 18px;
+    }
+
+    .funcionario-secao-cabecalho {
+        flex-wrap: wrap;
+    }
+
+    .header-funcionario-usuario,
+    .header-funcionario-seta {
+        display: none;
+    }
+
+    .header-funcionario-perfil {
+        padding-left: 12px;
+    }
+
+    .header-funcionario {
+        min-height: 70px;
+        padding: 12px 16px;
+    }
+
+    .header-funcionario-titulo > svg {
+        display: none;
+    }
+
+    .filtros-funcionario {
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .filtros-funcionario .campo-formulario {
+        flex: 1 1 140px;
+    }
+
+    .funcionario-rodape {
+        padding: 20px 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .sidebar-funcionario {
+        width: min(285px, 88vw);
+    }
+
+    .grade-atalhos-funcionario,
+    .grade-consumo-interno {
+        grid-template-columns: 1fr;
+    }
+
+    .card-indicador-funcionario {
+        padding: 14px;
+    }
+
+    .card-indicador-funcionario > strong {
+        font-size: 21px;
+    }
+
+    .card-indicador-funcionario > span {
+        font-size: 11px;
+    }
+
+    .reserva-funcionario-topo {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .grade-dados-reserva {
+        gap: 9px;
+    }
+
+    .grade-dados-reserva > div {
+        padding: 12px;
+    }
+
+    .grade-dados-reserva strong {
+        font-size: 12px;
+    }
+
+    .acoes-funcionario {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acoes-funcionario > button,
+    .acoes-funcionario > a {
+        width: 100%;
+    }
+
+    .funcionario-boas-vindas > a {
+        width: 100%;
+    }
+
+    .banner-funcionario-conteudo {
+        flex-basis: 100%;
+    }
+
+    .item-operacional {
+        flex-wrap: wrap;
+    }
+
+    .item-operacional-valor {
+        margin-left: auto;
+    }
+
+    .fotos-intervalo-funcionario {
+        grid-template-columns: 1fr;
+    }
+
+    .header-funcionario-titulo strong {
+        font-size: 12px;
+    }
+
+    .header-funcionario-titulo span {
+        font-size: 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .layout-funcionario *,
+    .layout-funcionario *::before,
+    .layout-funcionario *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* IDENTIDADE VISUAL OFICIAL — ÁREA OPERACIONAL */
+.layout-funcionario .sidebar-funcionario {
+    background: linear-gradient(180deg, #1c1c1c, #101010);
+}
+.layout-funcionario .sidebar-funcionario-marca {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 22px 16px;
+    background: radial-gradient(ellipse at center, rgba(201,166,107,.08), transparent 75%);
+}
+.layout-funcionario .sidebar-funcionario-marca .logo-oficial {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+.layout-funcionario .sidebar-funcionario-fechar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+.layout-funcionario .sidebar-marca-legenda {
+    color: var(--cor-dourado);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+}
+.layout-funcionario .sidebar-funcionario-link.ativo {
+    background: linear-gradient(135deg, #dfbf88, #c9a66b);
+    box-shadow: 0 4px 14px rgba(201,166,107,.12);
+}
+.layout-funcionario .header-funcionario {
+    background: linear-gradient(110deg, #1c1c1c, #101010);
+    box-shadow: 0 4px 18px rgba(0,0,0,.18);
+}
+.layout-funcionario .header-funcionario-titulo strong {
+    color: var(--cor-dourado);
+}
+.layout-funcionario .avatar-funcionario {
+    background: radial-gradient(circle at 30% 25%, #f5dfb4, #c9a66b 75%);
+    box-shadow: 0 0 0 3px rgba(201,166,107,.12);
+}
+.layout-funcionario .header-funcionario-perfil:hover .avatar-funcionario {
+    box-shadow: 0 0 0 4px rgba(201,166,107,.24);
+}
+@media (max-width: 480px) {
+    .layout-funcionario .sidebar-funcionario-marca .logo-oficial {
+        width: 120px;
+        height: 120px;
+    }
+    .layout-funcionario .header-funcionario-titulo span { font-size: 10px; }
+}

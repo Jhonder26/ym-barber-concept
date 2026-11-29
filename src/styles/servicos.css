@@ -1,0 +1,487 @@
+/* ========================================
+   YM BARBER CONCEPT
+   Catálogo de serviços - Identidade premium
+======================================== */
+
+/* Banner das páginas internas */
+
+.banner-pagina {
+  padding: 85px 6%;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    #101010,
+    #292929
+  );
+  border-bottom: 1px solid rgba(201, 166, 107, 0.25);
+}
+
+.banner-pagina > span {
+  display: inline-block;
+  color: var(--cor-dourado);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.banner-pagina h1 {
+  font-size: clamp(35px, 5vw, 58px);
+  color: var(--cor-marfim);
+  margin-bottom: 20px;
+}
+
+.banner-pagina p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--cor-prata);
+  line-height: 1.8;
+}
+
+/* Catálogo */
+
+.catalogo-servicos {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 65px 5% 100px;
+}
+
+/* Campo de busca */
+
+.busca-servicos {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 20px;
+  background: var(--cor-carvao);
+  border: 1px solid rgba(201, 166, 107, 0.3);
+  border-radius: 10px;
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.busca-servicos svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.busca-servicos input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--cor-marfim);
+  font-size: 15px;
+}
+
+.busca-servicos:focus-within {
+  border-color: var(--cor-dourado);
+  box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.08);
+}
+
+.busca-servicos input::placeholder {
+  color: var(--cor-prata);
+}
+
+/* Filtros */
+
+.filtros-servicos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.filtros-servicos button {
+  background: var(--cor-carvao);
+  color: var(--cor-marfim);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  padding: 11px 22px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.filtros-servicos button:hover,
+.filtros-servicos button.ativo {
+  background: var(--cor-dourado);
+  color: var(--cor-preto);
+  border-color: var(--cor-dourado);
+}
+
+.total-servicos {
+  color: var(--cor-prata);
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* Grade de serviços */
+
+.grade-servicos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Card de serviço */
+
+.card-servico {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  background: linear-gradient(
+    145deg,
+    #222222,
+    #151515
+  );
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.card-servico:hover {
+  transform: translateY(-6px);
+  border-color: var(--cor-dourado);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Fotografia do serviço */
+
+.servico-imagem-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--cor-carvao);
+  border-bottom: 1px solid rgba(201, 166, 107, 0.3);
+}
+
+.servico-imagem {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.card-servico:hover .servico-imagem {
+  transform: scale(1.06);
+}
+
+.servico-imagem-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.65),
+    transparent 50%
+  );
+}
+
+/* Imagem alternativa */
+
+.servico-imagem-alternativa {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: linear-gradient(
+    135deg,
+    #101010,
+    #292929
+  );
+  color: var(--cor-dourado);
+}
+
+.servico-imagem-alternativa span {
+  font-family: var(--fonte-titulo);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* Categoria sobre a fotografia */
+
+.servico-categoria-imagem {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  padding: 8px 13px;
+  background: rgba(16, 16, 16, 0.88);
+  color: var(--cor-dourado);
+  border: 1px solid rgba(201, 166, 107, 0.5);
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Experiência Royal */
+
+.card-servico-royal {
+  border-color: rgba(201, 166, 107, 0.75);
+}
+
+.servico-selo-royal {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  background: var(--cor-dourado);
+  color: var(--cor-preto);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.servico-selo-royal svg {
+  flex-shrink: 0;
+}
+
+/* Conteúdo do card */
+
+.servico-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: 26px;
+}
+
+/* Compatibilidade com o ícone anterior */
+
+.servico-icone {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(201, 166, 107, 0.1);
+  color: var(--cor-dourado);
+  margin-bottom: 22px;
+}
+
+.servico-categoria {
+  color: var(--cor-dourado);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.card-servico h3 {
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.5;
+  color: var(--cor-marfim);
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+
+.servico-descricao {
+  color: var(--cor-prata);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  flex: 1;
+}
+
+/* Preço e duração */
+
+.servico-informacoes {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 0;
+  margin-bottom: 15px;
+  border-top: 1px solid rgba(201, 166, 107, 0.2);
+}
+
+.servico-valor {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.servico-valor > span {
+  color: var(--cor-prata);
+  font-size: 11px;
+}
+
+.servico-preco {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--cor-dourado);
+  font-variant-numeric: tabular-nums;
+}
+
+.servico-duracao {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  background: rgba(201, 166, 107, 0.07);
+  border: 1px solid rgba(201, 166, 107, 0.18);
+  border-radius: 7px;
+  color: var(--cor-prata);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.servico-duracao svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+/* Botão de agendamento */
+
+.card-servico .botao-primario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  gap: 10px;
+  text-align: center;
+  margin-top: auto;
+}
+
+.card-servico .botao-primario svg {
+  flex-shrink: 0;
+}
+
+/* Nenhum resultado encontrado */
+
+.sem-resultados {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--cor-prata);
+}
+
+.sem-resultados h3 {
+  color: var(--cor-marfim);
+  margin-bottom: 15px;
+}
+
+.sem-resultados p {
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
+
+.sem-resultados button {
+  padding: 12px 22px;
+  background: var(--cor-dourado);
+  color: var(--cor-preto);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Responsividade */
+
+@media (max-width: 1000px) {
+
+  .grade-servicos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .servico-conteudo {
+    padding: 24px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .banner-pagina {
+    padding: 60px 6%;
+  }
+
+  .banner-pagina > span {
+    letter-spacing: 2px;
+  }
+
+  .catalogo-servicos {
+    padding: 40px 5% 65px;
+  }
+
+  .grade-servicos {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .card-servico {
+    padding: 0;
+  }
+
+  .servico-conteudo {
+    padding: 22px;
+  }
+
+  .servico-imagem-container {
+    aspect-ratio: 4 / 3;
+  }
+
+  .filtros-servicos {
+    gap: 8px;
+  }
+
+  .filtros-servicos button {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+
+  .servico-preco {
+    font-size: 23px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .card-servico,
+  .servico-imagem,
+  .filtros-servicos button,
+  .busca-servicos {
+    transition: none;
+  }
+
+  .card-servico:hover {
+    transform: none;
+  }
+
+  .card-servico:hover .servico-imagem {
+    transform: none;
+  }
+
+}

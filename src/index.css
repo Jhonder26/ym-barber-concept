@@ -1,0 +1,100 @@
+/* YM Barber Concept
+   Identidade visual e estilos globais */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Cores institucionais */
+  --cor-preto: #101010;
+  --cor-dourado: #C9A66B;
+  --cor-carvao: #1C1C1C;
+  --cor-marfim: #F5F0E6;
+  --cor-prata: #A8ADB5;
+  --cor-grafite: #292D30;
+
+  /* Cores complementares */
+  --cor-branco: #FFFFFF;
+  --cor-sucesso: #2E9D68;
+  --cor-erro: #D9534F;
+  --cor-alerta: #E6B450;
+
+  /* Tipografia */
+  --fonte-titulo: 'Cinzel', Georgia, serif;
+  --fonte-texto: 'Montserrat', Arial, sans-serif;
+
+  /* Bordas e sombras */
+  --borda-padrao: 12px;
+  --sombra-padrao: 0 8px 30px rgba(0, 0, 0, 0.25);
+
+  color-scheme: dark;
+}
+
+/* Configuração geral */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--cor-preto);
+  color: var(--cor-marfim);
+  font-family: var(--fonte-texto);
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-dourado);
+  outline-offset: 4px;
+}
+
+::selection {
+  background-color: var(--cor-dourado);
+  color: var(--cor-preto);
+}

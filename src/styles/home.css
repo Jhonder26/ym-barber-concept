@@ -1,0 +1,526 @@
+/* ========================================
+   YM BARBER CONCEPT
+   Página inicial - Identidade premium
+======================================== */
+
+.pagina-home {
+  overflow: hidden;
+  background: var(--cor-preto);
+}
+
+/* Hero */
+
+.pagina-home .hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  padding: 100px 8%;
+  overflow: hidden;
+  background: var(--cor-preto);
+  border-bottom: 1px solid rgba(201, 166, 107, 0.3);
+}
+
+.hero-imagem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.97) 0%,
+    rgba(10, 10, 10, 0.88) 30%,
+    rgba(10, 10, 10, 0.55) 60%,
+    rgba(10, 10, 10, 0.15) 100%
+  );
+}
+
+.hero-conteudo {
+  position: relative;
+  max-width: 750px;
+  width: 100%;
+}
+
+.hero-etiqueta {
+  display: inline-block;
+  color: var(--cor-dourado);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+  padding: 10px 16px;
+  border: 1px solid rgba(201, 166, 107, 0.45);
+  border-radius: 4px;
+  background: rgba(16, 16, 16, 0.65);
+}
+
+.pagina-home .hero h1 {
+  font-size: clamp(38px, 5.5vw, 76px);
+  line-height: 1.2;
+  color: var(--cor-marfim);
+  margin-bottom: 25px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.pagina-home .hero h1 span {
+  display: block;
+  color: var(--cor-dourado);
+}
+
+.pagina-home .hero p {
+  max-width: 600px;
+  color: var(--cor-marfim);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.hero-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.hero-botoes .botao-primario,
+.hero-botoes .botao-secundario {
+  min-height: 54px;
+}
+
+.hero-botoes .botao-secundario {
+  background: rgba(16, 16, 16, 0.65);
+}
+
+.hero-botoes .botao-secundario:hover {
+  background: var(--cor-dourado);
+  color: var(--cor-preto);
+}
+
+.hero-assinatura {
+  margin-top: 40px;
+  padding-left: 18px;
+  border-left: 2px solid var(--cor-dourado);
+  color: var(--cor-dourado);
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Títulos das seções */
+
+.titulo-secao {
+  max-width: 750px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.titulo-secao > span,
+.etiqueta-secao {
+  display: inline-block;
+  color: var(--cor-dourado);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.titulo-secao h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  color: var(--cor-marfim);
+  margin-bottom: 18px;
+}
+
+.titulo-secao p {
+  color: var(--cor-prata);
+  line-height: 1.8;
+}
+
+/* Diferenciais */
+
+.secao-diferenciais {
+  padding: 100px 6%;
+  background: var(--cor-preto);
+}
+
+.grade-diferenciais {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.card-diferencial {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #222222,
+    #151515
+  );
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 14px;
+  padding: 35px 25px;
+  text-align: center;
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.card-diferencial::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  background: var(--cor-dourado);
+}
+
+.card-diferencial:hover {
+  transform: translateY(-8px);
+  border-color: var(--cor-dourado);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.diferencial-icone {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(201, 166, 107, 0.4);
+  border-radius: 50%;
+  background: rgba(201, 166, 107, 0.06);
+}
+
+.card-diferencial svg {
+  color: var(--cor-dourado);
+  width: 36px;
+  height: 36px;
+}
+
+.card-diferencial h3 {
+  color: var(--cor-marfim);
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.card-diferencial p {
+  color: var(--cor-prata);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Tecnologia */
+
+.secao-tecnologia {
+  padding: 100px 6%;
+  background: linear-gradient(
+    135deg,
+    #1c1c1c,
+    #101010
+  );
+  border-top: 1px solid rgba(201, 166, 107, 0.2);
+  border-bottom: 1px solid rgba(201, 166, 107, 0.2);
+}
+
+.tecnologia-container {
+  max-width: 1350px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 55px;
+}
+
+.tecnologia-imagem {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(201, 166, 107, 0.5);
+  border-radius: 16px;
+  background: var(--cor-carvao);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.tecnologia-imagem img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.tecnologia-imagem:hover img {
+  transform: scale(1.03);
+}
+
+.tecnologia-imagem figcaption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  background: #151515;
+  color: var(--cor-dourado);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.tecnologia-imagem figcaption svg {
+  flex-shrink: 0;
+}
+
+.tecnologia-conteudo {
+  max-width: 850px;
+  text-align: left;
+}
+
+.tecnologia-conteudo > span {
+  color: var(--cor-dourado);
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+.tecnologia-conteudo h2 {
+  font-size: clamp(28px, 4vw, 45px);
+  color: var(--cor-marfim);
+  margin: 20px 0;
+}
+
+.tecnologia-conteudo > p {
+  color: var(--cor-prata);
+  line-height: 1.9;
+}
+
+.tecnologia-beneficios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 35px 0;
+}
+
+.tecnologia-beneficios p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: rgba(201, 166, 107, 0.05);
+  border: 1px solid rgba(201, 166, 107, 0.2);
+  border-radius: 8px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tecnologia-beneficios svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+/* Agendamento */
+
+.secao-agendamento {
+  padding: 90px 6%;
+  background: linear-gradient(
+    120deg,
+    #a78349,
+    #dfc28e,
+    #c9a66b
+  );
+  color: var(--cor-preto);
+  text-align: center;
+}
+
+.agendamento-home-conteudo {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 45px 30px;
+  border: 1px solid rgba(16, 16, 16, 0.3);
+  border-radius: 12px;
+}
+
+.agendamento-home-etiqueta {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.secao-agendamento h2 {
+  color: var(--cor-preto);
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 20px;
+}
+
+.secao-agendamento p {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  line-height: 1.8;
+}
+
+.secao-agendamento .botao-primario {
+  background: var(--cor-preto);
+  color: var(--cor-dourado);
+  border-color: var(--cor-preto);
+  min-height: 54px;
+}
+
+.secao-agendamento .botao-primario:hover {
+  background: var(--cor-carvao);
+  color: var(--cor-marfim);
+}
+
+/* Imagem institucional da página Sobre */
+
+.pagina-sobre .historia-imagem.historia-fotografia {
+  position: relative;
+  display: block;
+  min-height: 380px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 166, 107, 0.4);
+  border-radius: 16px;
+  background: var(--cor-carvao);
+}
+
+.historia-fotografia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+}
+
+.historia-fotografia-legenda {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: rgba(16, 16, 16, 0.88);
+  color: var(--cor-dourado);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Responsividade */
+
+@media (max-width: 1000px) {
+
+  .grade-diferenciais {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tecnologia-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .tecnologia-conteudo {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .tecnologia-imagem img {
+    aspect-ratio: 16 / 9;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .pagina-home .hero {
+    min-height: 620px;
+    padding: 70px 6%;
+  }
+
+  .hero-imagem {
+    object-position: 65% center;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(10, 10, 10, 0.94),
+      rgba(10, 10, 10, 0.68)
+    );
+  }
+
+  .hero-etiqueta {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .pagina-home .hero p {
+    font-size: 15px;
+  }
+
+  .hero-botoes {
+    flex-direction: column;
+  }
+
+  .hero-assinatura {
+    font-size: 13px;
+  }
+
+  .grade-diferenciais,
+  .tecnologia-beneficios {
+    grid-template-columns: 1fr;
+  }
+
+  .secao-diferenciais,
+  .secao-tecnologia,
+  .secao-agendamento {
+    padding: 65px 6%;
+  }
+
+  .tecnologia-imagem img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .agendamento-home-conteudo {
+    padding: 30px 15px;
+  }
+
+  .agendamento-home-etiqueta {
+    letter-spacing: 2px;
+  }
+
+  .pagina-sobre .historia-imagem.historia-fotografia,
+  .historia-fotografia img {
+    min-height: 260px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .card-diferencial,
+  .tecnologia-imagem img {
+    transition: none;
+  }
+
+  .card-diferencial:hover,
+  .tecnologia-imagem:hover img {
+    transform: none;
+  }
+
+}

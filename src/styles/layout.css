@@ -1,0 +1,345 @@
+/* ========================================
+   YM BARBER CONCEPT
+   Layout principal e identidade visual
+======================================== */
+
+.layout-principal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudo-principal {
+  flex: 1;
+}
+
+/* Cabeçalho */
+
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--cor-preto);
+  border-bottom: 1px solid rgba(201, 166, 107, 0.25);
+}
+
+.cabecalho-container {
+  max-width: 1440px;
+  min-height: 110px;
+  margin: 0 auto;
+  padding: 8px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* Logotipo oficial */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logo-oficial {
+  display: block;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: transform 0.3s ease,
+              filter 0.3s ease;
+}
+
+.logo:hover .logo-oficial {
+  transform: scale(1.04);
+  filter: brightness(1.1);
+}
+
+/* Compatibilidade com a identidade anterior */
+
+.logo-simbolo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--cor-dourado);
+  border-radius: 50%;
+  color: var(--cor-dourado);
+}
+
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-iniciais {
+  font-family: var(--fonte-titulo);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--cor-dourado);
+  letter-spacing: 4px;
+}
+
+.logo-nome {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--cor-marfim);
+}
+
+/* Navegação */
+
+.navegacao {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navegacao > a {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.navegacao > a:hover,
+.navegacao > a.active {
+  color: var(--cor-dourado);
+}
+
+/* Botões */
+
+.botao-primario,
+.botao-secundario,
+.botao-entrar,
+.botao-agendar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.botao-primario,
+.botao-agendar {
+  background: var(--cor-dourado);
+  color: var(--cor-preto);
+  border: 1px solid var(--cor-dourado);
+}
+
+.botao-primario:hover,
+.navegacao > .botao-agendar:hover {
+  background: #dfc28e;
+  color: var(--cor-preto);
+  transform: translateY(-2px);
+}
+
+.botao-secundario,
+.botao-entrar {
+  background: transparent;
+  color: var(--cor-dourado);
+  border: 1px solid var(--cor-dourado);
+}
+
+.botao-secundario:hover,
+.navegacao > .botao-entrar:hover {
+  background: var(--cor-dourado);
+  color: var(--cor-preto);
+}
+
+.botao-menu {
+  display: none;
+  background: transparent;
+  color: var(--cor-dourado);
+  border: none;
+  padding: 10px;
+}
+
+/* Rodapé */
+
+.rodape {
+  background: var(--cor-carvao);
+  border-top: 1px solid rgba(201, 166, 107, 0.25);
+  padding: 60px 5% 20px;
+}
+
+.rodape-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+  gap: 40px;
+}
+
+.rodape .logo-oficial {
+  width: 180px;
+  height: 180px;
+  border-radius: 10px;
+}
+
+.rodape h3 {
+  color: var(--cor-dourado);
+  font-size: 16px;
+  margin-bottom: 22px;
+}
+
+.rodape p,
+.rodape a,
+.rodape span {
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.rodape-marca > p {
+  margin: 20px 0;
+  color: var(--cor-prata);
+}
+
+.rodape-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rodape-links a:hover {
+  color: var(--cor-dourado);
+}
+
+.rodape-contato p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.rodape-contato svg,
+.rodape-horarios svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+.rodape-horarios p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rodape-horarios span {
+  display: block;
+  color: var(--cor-prata);
+  margin-bottom: 12px;
+}
+
+.redes-sociais {
+  display: flex;
+  gap: 12px;
+}
+
+.redes-sociais a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--cor-dourado);
+  border-radius: 50%;
+  color: var(--cor-dourado);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.redes-sociais a:hover {
+  background: var(--cor-dourado);
+  color: var(--cor-preto);
+}
+
+.rodape-inferior {
+  max-width: 1440px;
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(201, 166, 107, 0.2);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--cor-prata);
+}
+
+/* Responsividade do layout */
+
+@media (max-width: 1100px) {
+
+  .botao-menu {
+    display: flex;
+  }
+
+  .navegacao {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 25px 5%;
+    background: var(--cor-preto);
+    border-bottom: 1px solid var(--cor-dourado);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navegacao.aberta {
+    display: flex;
+  }
+
+  .rodape-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .cabecalho-container {
+    min-height: 85px;
+    padding: 6px 5%;
+  }
+
+  .cabecalho .logo-oficial {
+    width: 75px;
+    height: 75px;
+  }
+
+  .rodape-container {
+    grid-template-columns: 1fr;
+  }
+
+  .rodape .logo-oficial {
+    width: 150px;
+    height: 150px;
+  }
+
+  .rodape-inferior {
+    flex-direction: column;
+    text-align: center;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .logo-oficial {
+    transition: none;
+  }
+
+  .logo:hover .logo-oficial {
+    transform: none;
+  }
+
+}

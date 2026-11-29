@@ -1,0 +1,379 @@
+
+/* ========================================
+   YM BARBER CONCEPT
+   GESTÃO EXCLUSIVA DO PROPRIETÁRIO
+======================================== */
+
+/* CAMPO DE SENHA */
+
+.layout-admin .proprietario-campo-senha {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.layout-admin .proprietario-campo-senha input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.layout-admin .proprietario-campo-senha button {
+    position: absolute;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: var(--cor-dourado);
+    padding: 5px;
+}
+
+/* CREDENCIAIS */
+
+.layout-admin .proprietario-credenciais {
+    border-color: var(--cor-dourado);
+    background: linear-gradient(
+        135deg,
+        #292219,
+        #1c1c1c 70%
+    );
+}
+
+.layout-admin .proprietario-credenciais strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+.layout-admin .proprietario-credenciais
+.admin-grade-resumo {
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+}
+
+/* GESTÃO DE CONTAS */
+
+.layout-admin .proprietario-conta-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 16px 18px;
+    border-top: 1px solid #353535;
+}
+
+.layout-admin .proprietario-protegido {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cor-dourado);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.layout-admin .proprietario-botao-perigo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 11px 17px;
+    border: 1px solid rgba(217, 83, 79, 0.45);
+    border-radius: 7px;
+    background: rgba(217, 83, 79, 0.06);
+    color: #f18b88;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.layout-admin .proprietario-botao-perigo:hover {
+    background: rgba(217, 83, 79, 0.15);
+}
+
+.layout-admin .gestao-acessos-admin
+.admin-pessoa small svg {
+    display: inline-block;
+    vertical-align: middle;
+    color: var(--cor-dourado);
+}
+
+.layout-admin .gestao-acessos-admin
+.admin-avatar-pessoa {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* AUDITORIA */
+
+.layout-admin .auditoria-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.layout-admin .auditoria-status.sucesso {
+    background: rgba(46, 157, 104, 0.12);
+    color: #70d6a2;
+    border: 1px solid rgba(46, 157, 104, 0.25);
+}
+
+.layout-admin .auditoria-status.falha {
+    background: rgba(217, 83, 79, 0.12);
+    color: #f18b88;
+    border: 1px solid rgba(217, 83, 79, 0.25);
+}
+
+.layout-admin .auditoria-status.aviso {
+    background: rgba(230, 180, 80, 0.1);
+    color: #e6b450;
+    border: 1px solid rgba(230, 180, 80, 0.25);
+}
+
+.layout-admin .auditoria-admin
+.admin-registro-detalhes strong {
+    overflow-wrap: anywhere;
+}
+
+/* CENTRAL DE ALERTAS */
+
+.layout-admin .proprietario-lista-alertas {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.layout-admin .proprietario-alerta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #383838;
+    border-left: 3px solid var(--cor-dourado);
+    border-radius: 9px;
+    background: #151515;
+}
+
+.layout-admin .proprietario-alerta.critica {
+    border-left-color: #d9534f;
+}
+
+.layout-admin .proprietario-alerta.atencao {
+    border-left-color: #e6b450;
+}
+
+.layout-admin .proprietario-alerta.informativa {
+    border-left-color: var(--cor-dourado);
+}
+
+.layout-admin .proprietario-alerta.visualizado {
+    opacity: 0.72;
+}
+
+.layout-admin .proprietario-alerta-topo {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.layout-admin .proprietario-alerta-icone {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    color: var(--cor-dourado);
+    background: rgba(201, 166, 107, 0.1);
+}
+
+.layout-admin .proprietario-alerta.critica
+.proprietario-alerta-icone {
+    color: #f18b88;
+    background: rgba(217, 83, 79, 0.1);
+}
+
+.layout-admin .proprietario-alerta.atencao
+.proprietario-alerta-icone {
+    color: #e6b450;
+    background: rgba(230, 180, 80, 0.1);
+}
+
+.layout-admin .proprietario-alerta-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.layout-admin .proprietario-alerta-info small {
+    color: var(--cor-dourado);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.layout-admin .proprietario-alerta-info h3 {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 6px 0 10px;
+}
+
+.layout-admin .proprietario-alerta-info p {
+    color: var(--cor-prata);
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.layout-admin .proprietario-prioridade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.layout-admin .proprietario-prioridade.critica {
+    background: rgba(217, 83, 79, 0.12);
+    color: #f18b88;
+}
+
+.layout-admin .proprietario-prioridade.atencao {
+    background: rgba(230, 180, 80, 0.12);
+    color: #e6b450;
+}
+
+.layout-admin .proprietario-prioridade.informativa {
+    background: rgba(201, 166, 107, 0.12);
+    color: var(--cor-dourado);
+}
+
+/* SEGURANÇA ADMINISTRATIVA */
+
+.layout-admin .proprietario-seguranca {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #151515;
+    border: 1px solid rgba(201, 166, 107, 0.3);
+    border-radius: 9px;
+}
+
+.layout-admin .proprietario-seguranca > svg {
+    color: var(--cor-dourado);
+    flex-shrink: 0;
+}
+
+.layout-admin .proprietario-seguranca h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.layout-admin .proprietario-seguranca p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--cor-prata);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .layout-admin .proprietario-conta-acoes {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .layout-admin .proprietario-conta-acoes
+    .admin-acoes {
+        width: 100%;
+    }
+
+    .layout-admin .proprietario-alerta {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .layout-admin .proprietario-alerta-topo {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .layout-admin .proprietario-alerta-info {
+        flex-basis: calc(100% - 60px);
+    }
+
+    .layout-admin .proprietario-alerta-info h3 {
+        font-size: 14px;
+    }
+
+    .layout-admin .proprietario-alerta-info p {
+        font-size: 12px;
+    }
+
+    .layout-admin .proprietario-prioridade {
+        margin-left: 60px;
+    }
+
+    .layout-admin .proprietario-credenciais
+    .admin-grade-resumo {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .layout-admin .proprietario-conta-acoes
+    .admin-acoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .layout-admin .proprietario-alerta
+    .admin-acoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .layout-admin .proprietario-alerta-icone {
+        width: 40px;
+        height: 40px;
+    }
+
+    .layout-admin .proprietario-alerta-info {
+        flex-basis: calc(100% - 52px);
+    }
+
+    .layout-admin .proprietario-prioridade {
+        margin-left: 52px;
+    }
+
+    .layout-admin .proprietario-seguranca {
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .layout-admin .proprietario-alerta,
+    .layout-admin .proprietario-botao-perigo {
+        transition: none;
+    }
+
+}

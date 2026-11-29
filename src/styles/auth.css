@@ -1,0 +1,675 @@
+/* ========================================
+   YM BARBER CONCEPT
+   Autenticação e cadastro
+   Luxury Gold | Smart Minimalist
+======================================== */
+
+.pagina-login,
+.pagina-cadastro {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--cor-preto);
+}
+
+/* ========================================
+   APRESENTAÇÃO DA MARCA
+======================================== */
+
+.login-apresentacao,
+.cadastro-apresentacao {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding: 65px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 35px;
+  background: #101010;
+  border-right: 1px solid rgba(201, 166, 107, 0.35);
+}
+
+/* Imagem de fundo */
+
+.auth-imagem-fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Camada de contraste */
+
+.auth-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.72),
+    rgba(16, 16, 16, 0.86) 55%,
+    rgba(0, 0, 0, 0.94)
+  );
+}
+
+/* Logotipo oficial */
+
+.login-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.auth-logo {
+  display: block;
+  width: 240px;
+  max-width: 85%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+}
+
+.login-marca h1 {
+  font-size: clamp(22px, 2.5vw, 34px);
+  color: var(--cor-marfim);
+  line-height: 1.4;
+  letter-spacing: 2px;
+}
+
+.login-marca p {
+  color: var(--cor-dourado);
+  font-size: 13px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+/* Textos da apresentação */
+
+.login-apresentacao-texto,
+.cadastro-apresentacao-texto {
+  width: 100%;
+  max-width: 550px;
+}
+
+.login-apresentacao-texto .etiqueta-secao,
+.cadastro-apresentacao-texto .etiqueta-secao {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.login-apresentacao-texto h2,
+.cadastro-apresentacao-texto h2 {
+  color: var(--cor-marfim);
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.login-apresentacao-texto p,
+.cadastro-apresentacao-texto p {
+  color: #D5D1CA;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* Aviso acadêmico */
+
+.login-seguranca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 14px 18px;
+  background: rgba(16, 16, 16, 0.65);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 8px;
+  color: var(--cor-prata);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.login-seguranca svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+/* ========================================
+   ÁREA DOS FORMULÁRIOS
+======================================== */
+
+.login-area-formulario,
+.cadastro-area-formulario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 55px 8%;
+  background: radial-gradient(
+    ellipse at top right,
+    #211D17,
+    #101010 60%
+  );
+}
+
+.login-container,
+.cadastro-container {
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+  padding: 35px;
+  background: linear-gradient(
+    145deg,
+    #1C1C1C,
+    #151515
+  );
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.30);
+}
+
+/* Navegação */
+
+.voltar-inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor-dourado);
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 30px;
+  transition: color 0.2s ease;
+}
+
+.voltar-inicio:hover {
+  color: var(--cor-marfim);
+}
+
+.voltar-inicio svg {
+  flex-shrink: 0;
+}
+
+/* Título do formulário */
+
+.login-titulo {
+  margin-bottom: 30px;
+}
+
+.login-icone {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(201, 166, 107, 0.08);
+  color: var(--cor-dourado);
+  border: 1px solid rgba(201, 166, 107, 0.35);
+  border-radius: 16px;
+  margin-bottom: 22px;
+}
+
+.login-titulo .etiqueta-secao {
+  display: block;
+  font-size: 10px;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.login-titulo h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  color: var(--cor-marfim);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.login-titulo p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--cor-prata);
+}
+
+/* ========================================
+   CAMPOS DOS FORMULÁRIOS
+======================================== */
+
+.pagina-login .campo-formulario,
+.pagina-cadastro .campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.pagina-login .campo-formulario label,
+.pagina-cadastro .campo-formulario label {
+  color: var(--cor-marfim);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Campos com ícones */
+
+.campo-com-icone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.campo-com-icone > svg {
+  position: absolute;
+  left: 15px;
+  color: var(--cor-dourado);
+  pointer-events: none;
+}
+
+.campo-com-icone input {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding-left: 45px;
+  padding-right: 45px;
+}
+
+.pagina-login .campo-com-icone input,
+.pagina-cadastro .campo-com-icone input {
+  min-height: 54px;
+  padding: 14px 45px;
+  background: var(--cor-preto);
+  color: var(--cor-marfim);
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.pagina-login .campo-com-icone input::placeholder,
+.pagina-cadastro .campo-com-icone input::placeholder {
+  color: var(--cor-prata);
+  font-size: 12px;
+}
+
+.pagina-login .campo-com-icone input:focus,
+.pagina-cadastro .campo-com-icone input:focus {
+  border-color: var(--cor-dourado);
+  box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.10);
+}
+
+.pagina-cadastro .campo-com-icone input[aria-invalid="true"] {
+  border-color: var(--cor-erro);
+}
+
+/* Mostrar e ocultar senha */
+
+.botao-mostrar-senha {
+  position: absolute;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--cor-prata);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.botao-mostrar-senha:hover {
+  color: var(--cor-dourado);
+}
+
+/* ========================================
+   BOTÕES PRINCIPAIS
+======================================== */
+
+.botao-login,
+.botao-cadastro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.login-cadastro {
+  text-align: center;
+  margin-top: 28px;
+  color: var(--cor-prata);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.login-cadastro a {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--cor-dourado);
+  font-weight: 600;
+}
+
+.login-cadastro a:hover {
+  text-decoration: underline;
+}
+
+/* Aviso demonstrativo */
+
+.login-aviso {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(201, 166, 107, 0.20);
+  color: var(--cor-prata);
+  font-size: 11px;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.login-aviso svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+/* ========================================
+   BENEFÍCIOS DO CADASTRO
+======================================== */
+
+.cadastro-beneficios {
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 25px auto 0;
+}
+
+.cadastro-beneficios p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid rgba(201, 166, 107, 0.25);
+  background: rgba(16, 16, 16, 0.75);
+  border-radius: 9px;
+  text-align: left;
+  color: var(--cor-marfim);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cadastro-beneficios svg {
+  color: var(--cor-dourado);
+  flex-shrink: 0;
+}
+
+/* ========================================
+   ACEITE DO CADASTRO
+======================================== */
+
+.cadastro-aceite {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(201, 166, 107, 0.04);
+  border: 1px solid rgba(201, 166, 107, 0.18);
+  border-radius: 9px;
+  color: var(--cor-prata);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cadastro-aceite label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.cadastro-aceite input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cor-dourado);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ========================================
+   MENSAGENS DE VALIDAÇÃO
+======================================== */
+
+.pagina-login .mensagem-erro,
+.pagina-cadastro .mensagem-erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 14px;
+  color: #F0A0A0;
+  background: rgba(217, 83, 79, 0.10);
+  border: 1px solid rgba(217, 83, 79, 0.30);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.pagina-login .mensagem-erro svg,
+.pagina-cadastro .mensagem-erro svg {
+  flex-shrink: 0;
+}
+
+.pagina-cadastro .erro-campo {
+  display: block;
+  color: #F0A0A0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   CADASTRO REALIZADO
+======================================== */
+
+.cadastro-sucesso {
+  text-align: center;
+  padding: 35px 20px;
+  background: var(--cor-preto);
+  border: 1px solid rgba(201, 166, 107, 0.40);
+  border-radius: 14px;
+}
+
+.cadastro-sucesso > svg {
+  color: var(--cor-sucesso);
+  width: 65px;
+  height: 65px;
+  margin-bottom: 25px;
+}
+
+.cadastro-sucesso h2 {
+  color: var(--cor-marfim);
+  font-size: 26px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.cadastro-sucesso p {
+  color: var(--cor-prata);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.cadastro-sucesso .botao-primario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1200px) {
+
+  .login-apresentacao,
+  .cadastro-apresentacao {
+    padding: 50px 6%;
+  }
+
+  .login-area-formulario,
+  .cadastro-area-formulario {
+    padding: 45px 5%;
+  }
+
+  .login-container,
+  .cadastro-container {
+    padding: 28px;
+  }
+
+  .auth-logo {
+    width: 210px;
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .pagina-login,
+  .pagina-cadastro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login-apresentacao,
+  .cadastro-apresentacao {
+    padding: 45px 6%;
+    border-right: none;
+    border-bottom: 1px solid rgba(201, 166, 107, 0.25);
+    gap: 25px;
+  }
+
+  .auth-logo {
+    width: 190px;
+  }
+
+  .login-area-formulario,
+  .cadastro-area-formulario {
+    padding: 40px 6%;
+  }
+
+  .cadastro-beneficios {
+    max-width: 500px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .login-apresentacao,
+  .cadastro-apresentacao {
+    padding: 30px 5%;
+    gap: 22px;
+  }
+
+  .auth-logo {
+    width: 150px;
+    border-radius: 12px;
+  }
+
+  .login-marca h1 {
+    font-size: 21px;
+  }
+
+  .login-marca p {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .login-apresentacao-texto h2,
+  .cadastro-apresentacao-texto h2 {
+    font-size: 23px;
+  }
+
+  .login-apresentacao-texto p,
+  .cadastro-apresentacao-texto p {
+    font-size: 13px;
+  }
+
+  .login-area-formulario,
+  .cadastro-area-formulario {
+    padding: 28px 4%;
+  }
+
+  .login-container,
+  .cadastro-container {
+    padding: 22px 18px;
+    border-radius: 12px;
+  }
+
+  .login-titulo h2 {
+    font-size: 25px;
+  }
+
+  .login-icone {
+    width: 55px;
+    height: 55px;
+  }
+
+  .cadastro-beneficios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cadastro-beneficios p {
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .pagina-login .campo-com-icone input,
+  .pagina-cadastro .campo-com-icone input {
+    font-size: 16px;
+  }
+
+  .cadastro-sucesso h2 {
+    font-size: 22px;
+  }
+
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pagina-login *,
+  .pagina-cadastro * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
