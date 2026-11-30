@@ -171,6 +171,11 @@ function App() {
                     />
 
                     <Route
+                        path="barbeiros"
+                        element={<Barbeiros />}
+                    />
+
+                    <Route
                         path="historico"
                         element={<HistoricoCliente />}
                     />
