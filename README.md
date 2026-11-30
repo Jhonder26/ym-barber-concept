@@ -141,3 +141,12 @@ Como evolução futura, poderão ser implementados backend, banco de dados, aute
 Projeto Integrador desenvolvido individualmente no curso de Programação JavaScript do SENAI, sob orientação do professor Nivaldo Batista de Araujo.
 
 **YM Barber Concept — Estilo, tecnologia e excelência.**
+
+## Aplicação online
+
+O projeto está publicado na plataforma Vercel e pode ser acessado pelo link abaixo:
+
+- [Acessar YM Barber Concept](https://ym-barber-concept.vercel.app)
+
+A aplicação utiliza dados simulados e armazenamento local (localStorage), exclusivamente para fins acadêmicos.
+
