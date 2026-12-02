@@ -150,3 +150,27 @@ O projeto está publicado na plataforma Vercel e pode ser acessado pelo link aba
 
 A aplicação utiliza dados simulados e armazenamento local (localStorage), exclusivamente para fins acadêmicos.
 
+
+## Tecnologias e requisitos técnicos
+
+O projeto YM Barber Concept utiliza as seguintes tecnologias:
+
+- **React + Vite:** desenvolvimento da aplicação frontend.
+- **React Router DOM:** navegação entre páginas, rotas protegidas e página 404.
+- **useState:** gerenciamento dos estados e dados dinâmicos.
+- **useContext:** compartilhamento de estados entre os módulos da aplicação.
+- **useEffect:** operações assíncronas e sincronização de dados.
+- **Fetch API:** requisição HTTP para carregamento dos dados dos barbeiros.
+- **db.json:** fonte de dados simulados dos profissionais.
+- **localStorage:** armazenamento e persistência de dados no navegador.
+- **CSS responsivo:** adaptação da interface a diferentes dispositivos.
+
+### Integração com Fetch API e db.json
+
+O arquivo `public/db.json` contém os dados simulados dos barbeiros.
+
+O hook personalizado `src/hooks/useBarbeiros.js` utiliza Fetch API para realizar o carregamento assíncrono desses dados, integrando useState, useEffect e localStorage.
+
+Em caso de falha na requisição, a aplicação utiliza os dados iniciais como alternativa, mantendo o funcionamento do catálogo de profissionais.
+
+O projeto utiliza um arquivo JSON estático disponibilizado via HTTP, sem necessidade de um backend próprio ou JSON Server, mantendo a compatibilidade com a hospedagem na Vercel.

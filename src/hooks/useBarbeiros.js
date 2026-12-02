@@ -28,7 +28,8 @@ function carregarDados(chave, valorPadrao) {
 ======================================== */
 
 export function obterBarbeiros({
-    incluirInativos = false
+    incluirInativos = false,
+    dadosBarbeiros = barbeirosIniciais
 } = {}) {
 
     const dadosUsuarios = carregarDados(
@@ -55,7 +56,7 @@ export function obterBarbeiros({
 
         .map((usuario) => {
 
-            const original = barbeirosIniciais.find(
+            const original = dadosBarbeiros.find(
                 (item) =>
                     item.id === Number(usuario.barbeiroId)
             );
@@ -145,22 +146,94 @@ export function obterBarbeiros({
 
 /* ========================================
    HOOK PERSONALIZADO
+   FETCH API + DB.JSON + LOCALSTORAGE
 ======================================== */
 
 export function useBarbeiros({
     incluirInativos = false
 } = {}) {
 
+    const [dadosBarbeiros, setDadosBarbeiros] =
+        useState(barbeirosIniciais);
+
     const [barbeiros, setBarbeiros] = useState(
         () => obterBarbeiros({ incluirInativos })
     );
+
+    /* Carregamento assíncrono dos dados */
+
+    useEffect(() => {
+
+        const controlador = new AbortController();
+
+        async function carregarBarbeirosAPI() {
+
+            try {
+
+                const resposta = await fetch(
+                    `${import.meta.env.BASE_URL}db.json`,
+                    { signal: controlador.signal }
+                );
+
+                if (!resposta.ok) {
+                    throw new Error(
+                        "Erro ao carregar os dados dos barbeiros."
+                    );
+                }
+
+                const dados = await resposta.json();
+
+                if (!Array.isArray(dados.barbeiros)) {
+                    throw new Error(
+                        "Formato de dados inválido."
+                    );
+                }
+
+                const profissionais = dados.barbeiros.map(
+                    (barbeiro) => ({
+                        ...barbeiro,
+                        foto: barbeiro.foto
+                            ? `${import.meta.env.BASE_URL}${barbeiro.foto}`
+                            : ""
+                    })
+                );
+
+                setDadosBarbeiros(profissionais);
+
+            } catch (erro) {
+
+                if (erro.name !== "AbortError") {
+
+                    console.error(
+                        "Falha na Fetch API:",
+                        erro
+                    );
+
+                    setDadosBarbeiros(barbeirosIniciais);
+
+                }
+
+            }
+
+        }
+
+        carregarBarbeirosAPI();
+
+        return () => controlador.abort();
+
+    }, []);
+
+    /* Sincronização com os dados locais */
 
     useEffect(() => {
 
         function atualizarBarbeiros() {
 
             setBarbeiros(
-                obterBarbeiros({ incluirInativos })
+                obterBarbeiros({
+                    incluirInativos,
+                    dadosBarbeiros
+                })
             );
 
         }
@@ -198,7 +271,7 @@ export function useBarbeiros({
 
         };
 
-    }, [incluirInativos]);
+    }, [incluirInativos, dadosBarbeiros]);
 
     return barbeiros;
 
